@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=8 format=3 uid="uid://buup0s46ek5dt"]
+[gd_resource type="Theme" format=3 uid="uid://buup0s46ek5dt"]
 
 [ext_resource type="FontFile" uid="uid://dyo2u30bse5y5" path="res://entities/dynamic/user_interface/fonts/Jersey15-Regular.ttf" id="1_fo1a3"]
 

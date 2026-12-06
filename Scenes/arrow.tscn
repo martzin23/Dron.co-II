@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://crnm0isv3kmlm"]
+
+[ext_resource type="Script" uid="uid://dkahwn434ogj" path="res://entities/dynamic/wind/arrow.gd" id="1_2u0bd"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k3yg3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4dp6s"]
+albedo_color = Color(0.94705945, 0.0034667377, 3.85046e-07, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_k3yg3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_btdmq"]
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="Arrow" type="Node3D" unique_id=1447635790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3841858e-07, 0)
+script = ExtResource("1_2u0bd")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1073162436]
+transform = Transform3D(0.31535512, 0, 0, 0, 0.83273655, 0, 0, 0, 0.28547505, 0, 0, 0)
+mesh = SubResource("CylinderMesh_k3yg3")
+surface_material_override/0 = SubResource("StandardMaterial3D_4dp6s")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1452383774]
+transform = Transform3D(0.6849724, 0, 0, 0, 0.8491913, 0, 0, 0, 0.3909186, 0, 0.8569168, 0)
+mesh = SubResource("PrismMesh_k3yg3")
+surface_material_override/0 = SubResource("StandardMaterial3D_btdmq")
