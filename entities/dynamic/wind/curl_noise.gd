@@ -3,26 +3,92 @@ extends RefCounted
 
 #here i will make functions to sample my curl noise
 # given x,y,z coordinates, so i will not sample whole 3d space
-var noise
+var noises = []
 
 func _init(seed: int):
-	noise = FastNoiseLite.new()
-	noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	noise.seed = seed
+	for i in 3:
+		var n = FastNoiseLite.new()
+		n.noise_type = FastNoiseLite.TYPE_PERLIN
+		n.seed = seed + i
+		n.frequency = 0.1
+		n.fractal_type = FastNoiseLite.FRACTAL_FBM
+		n.fractal_octaves = 3
+		n.fractal_gain = 0.3
+		n.fractal_lacunarity = 2.0
+		noises.append(n)
 	
-func sample_noise3d(position: Vector3, t: float) -> float:
+	
+func sample_noise3d(noise_index: int, position: Vector3, t: float) -> float:
 	var offset = Vector3(0.0, 0.0, t * 0.5)
 
-	return noise.get_noise_3d(
+	return noises[noise_index].get_noise_3d(
 		position.x + offset.x,
 		position.y + offset.y,
 		position.z + offset.z
 	)
 	
 func sample_noise2d(position: Vector2, t: float) -> float:
-	var offset = Vector2(0.0, t * 0.5)
+	var offset = Vector2(0.0, t*0.5)
 
-	return noise.get_noise_2d(
+	return noises[0].get_noise_2d(
 		position.x + offset.x,
 		position.y + offset.y,
 	)
+
+
+func sample_curl_noise2d(position: Vector2, t:float) -> Vector2:
+	var epsilon = 0.01
+	var offset = Vector2(0.0, t*0.5)
+	
+	var y_plus = sample_noise2d(Vector2(position.x,position.y+epsilon),t)
+	var y_minus = sample_noise2d(Vector2(position.x,position.y-epsilon),t)
+	
+	var x_plus = sample_noise2d(Vector2(position.x+epsilon,position.y),t)
+	var x_minus = sample_noise2d(Vector2(position.x-epsilon,position.y),t)
+	
+	var partial_y = (y_plus-y_minus)/(2*epsilon)
+	var partial_x = (x_plus-x_minus)/(2*epsilon)
+	
+	return Vector2(partial_y,-partial_x)
+	
+	
+	
+func sample_curl_noise3d(position: Vector3, t:float) -> Vector3:
+	var epsilon = 0.01
+	var offset = Vector2(0.0, t*0.5)
+	
+	#df2/dy
+	var y_plus_2 = sample_noise3d(2,Vector3(position.x,position.y+epsilon,position.z),t)
+	var y_minus_2 = sample_noise3d(2,Vector3(position.x,position.y-epsilon,position.z),t)
+	
+	#df1/dz
+	var z_plus_1 = sample_noise3d(1,Vector3(position.x,position.y,position.z+epsilon),t)
+	var z_minus_1 = sample_noise3d(1,Vector3(position.x,position.y,position.z-epsilon),t)
+	
+	#df0/dz
+	var z_plus_0 = sample_noise3d(0,Vector3(position.x,position.y,position.z+epsilon),t)
+	var z_minus_0 = sample_noise3d(0,Vector3(position.x,position.y,position.z-epsilon),t)
+	
+	#df2/dx
+	var x_plus_2 = sample_noise3d(2,Vector3(position.x+epsilon,position.y,position.z),t)
+	var x_minus_2 = sample_noise3d(2,Vector3(position.x-epsilon,position.y,position.z),t)
+	
+	#df1/dx
+	var x_plus_1 = sample_noise3d(1,Vector3(position.x+epsilon,position.y,position.z),t)
+	var x_minus_1 = sample_noise3d(1,Vector3(position.x-epsilon,position.y,position.z),t)
+	
+	#df0/dy
+	var y_plus_0 = sample_noise3d(2,Vector3(position.x,position.y+epsilon,position.z),t)
+	var y_minus_0 = sample_noise3d(2,Vector3(position.x,position.y-epsilon,position.z),t)
+	
+	var partial_x_1 = (x_plus_1-x_minus_1)/(2*epsilon)
+	var partial_x_2 = (x_plus_2-x_minus_2)/(2*epsilon)
+	var partial_y_2 = (y_plus_2-y_minus_2)/(2*epsilon)
+	var partial_y_0 = (y_plus_0-y_minus_0)/(2*epsilon)
+	var partial_z_0 = (z_plus_0-z_minus_0)/(2*epsilon)
+	var partial_z_1 = (z_plus_1-z_minus_1)/(2*epsilon)
+	return Vector3(partial_y_2-partial_z_1,partial_z_0-partial_x_2,partial_x_1-partial_y_0)
+	
+	
+	
+	
