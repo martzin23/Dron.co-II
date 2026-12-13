@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://crnm0isv3kmlm" path="res://Scenes/arrow.tscn" id="2_43i0t"]
 [ext_resource type="Script" uid="uid://b1lb5ildvm1eu" path="res://Scenes/camera_3d.gd" id="3_4dp6s"]
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_k3yg3"]
+
 [node name="Node3D" type="Node3D" unique_id=1313811026]
 script = ExtResource("1_4dp6s")
 arrow_scene = ExtResource("2_43i0t")
-top_corner = Vector3(10, 0, 10)
+top_corner = Vector3(10, 20, 10)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1962200134]
 transform = Transform3D(1, 0, 0, 0, 0.14441015, 0.9895179, 0, -0.9895179, 0.14441015, 0, 3.9316025, 0.011521816)
@@ -15,3 +17,7 @@ script = ExtResource("3_4dp6s")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=45344053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0474765, 1.6178534, 2.1799521)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1886775651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+mesh = SubResource("PlaneMesh_k3yg3")

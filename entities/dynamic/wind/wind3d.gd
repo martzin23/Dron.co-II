@@ -10,9 +10,9 @@ var elapsed_time: float = 0.0
 func _ready() -> void:
 	print("Hello")
 	noise_generator1 = CurlNoise.new(1)
-	for i in range(11):
-		for j in range(11):
-			for k in range(11):
+	for i in range(21):
+		for j in range(21):
+			for k in range(21):
 				var positionX = bottom_corner.x+((top_corner.x-bottom_corner.x)/20.0)*i
 				var positionZ = bottom_corner.z+((top_corner.z-bottom_corner.z)/20.0)*j
 				var positionY = bottom_corner.y+((top_corner.y-bottom_corner.y)/20.0)*k

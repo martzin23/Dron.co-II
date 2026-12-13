@@ -16,7 +16,7 @@ func _ready() -> void:
 		for j in range(21):
 			var positionX = bottom_corner.x+((top_corner.x-bottom_corner.x)/20.0)*i
 			var positionZ = bottom_corner.z+((top_corner.z-bottom_corner.z)/20.0)*j
-			var position = Vector3(positionX,1,positionZ)
+			var position = Vector3(positionX,0,positionZ)
 			var a = arrow_scene.instantiate() as Arrow
 			add_child(a)
 			a.position = position
@@ -38,10 +38,18 @@ func _process(delta: float) -> void:
 		var angle = atan2(vector_z,vector_x)'''
 		
 		#this part is if i want curl noise
-		var curl_vector = noise_generator1.sample_curl_noise2d(Vector2(arrow.position.x, arrow.position.z),elapsed_time)
+		'''var curl_vector = noise_generator1.sample_curl_noise2d(Vector2(arrow.position.x, arrow.position.z),elapsed_time)
+		var len  = curl_vector.length()
+		var angle = atan2(curl_vector.x, curl_vector.y)'''
+	
+		#this part i use modulation based on boundaries
+		if noise_generator1.rect_distance(Vector2(arrow.position.x,arrow.position.z),Vector2(4.0,4.0), Vector2(1.0,1.0)) < 0.0:
+			arrow.visible = false
+			continue
+		var curl_vector = noise_generator1.sample_modulated_curl_noise2d(Vector2(arrow.position.x, arrow.position.z),elapsed_time*2, Vector2(4.0,4.0), Vector2(1.0,1.0))
 		var len  = curl_vector.length()
 		var angle = atan2(curl_vector.x, curl_vector.y)
-	
+		
 		
 		arrow.rotation = Vector3(PI / 2, angle, 0.0)
 		arrow.set_length(len*5)
