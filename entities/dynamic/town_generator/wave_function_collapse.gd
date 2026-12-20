@@ -148,6 +148,7 @@ func socket_prototypes(prototypes: Dictionary) -> Dictionary:
 			if (prototypes[this].slots.x_neg == prototypes[other].slots.x_pos):
 				neighbours.x_neg.append(other)
 		result.set(this, {})
+		result[this].set("name", prototypes[this].name)
 		result[this].set("rotation", prototypes[this].rotation)
 		result[this].set("neighbours", neighbours)
 	return result
@@ -167,7 +168,7 @@ func rotate_prototypes(prototypes: Dictionary) -> Dictionary:
 	var result = {}
 	for p in prototypes:
 		var slots = prototypes[p].slots.values()
-		
+
 		var shifts = [0, 1, 2, 3]
 		if (slots[0] == slots[1] and slots[0] == slots[2] and slots[0] == slots[3]):
 			shifts = [0]
