@@ -22,5 +22,13 @@
 			"z_pos": "f",
 			"x_neg": "f",
 		}
+	},
+	"01_blue_corner": {
+		"slots": {
+			"z_neg": "f",
+			"x_pos": "f",
+			"z_pos": "f",
+			"x_neg": "f",
+		}
 	}
 }

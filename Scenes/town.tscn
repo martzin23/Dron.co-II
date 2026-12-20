@@ -8,7 +8,6 @@
 [node name="Town" type="Node3D" unique_id=586511930]
 
 [node name="BuildingGridMap" type="GridMap" parent="." unique_id=1358928978]
-visible = false
 mesh_library = ExtResource("43_me5gh")
 cell_size = Vector3(10, 10, 10)
 cell_octant_size = 128
