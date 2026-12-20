@@ -46,10 +46,10 @@ func get_map(name: String):
 	for i in range(len(list)):
 		if (list[i][1].find_item_by_name(name) != -1):
 			return list[i][0]
-	return -1
+	return FLOOR_GRID_MAP
 
 func get_library(name: String):
 	for x in [BUILDING_MESH_LIBRARY, FLOOR_MESH_LIBRARY]:
 		if (x.find_item_by_name(name) != -1):
 			return x
-	return -1
+	return FLOOR_MESH_LIBRARY

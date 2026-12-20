@@ -1,34 +1,61 @@
 {
 	"01_road": {
-		"slots": {
-			"z_neg": "r",
-			"x_pos": "f",
-			"z_pos": "r",
-			"x_neg": "f",
+		"sockets": {
+			"z_pos": ["road", "turn"],
+			"x_neg": ["-sidewalk"],
+			"z_neg": ["road", "turn"],
+			"x_pos": ["-sidewalk"]
+		}
+	},
+	"03_road": {
+		"sockets": {
+			"z_pos": ["road"],
+			"x_neg": ["-sidewalk"],
+			"z_neg": ["+intersection"],
+			"x_pos": ["-sidewalk"]
 		}
 	},
 	"04_road": {
-		"slots": {
-			"z_neg": "f",
-			"x_pos": "r",
-			"z_pos": "r",
-			"x_neg": "f",
+		"sockets": {
+			"z_pos": ["-turn"],
+			"x_neg": ["-sidewalk"],
+			"z_neg": ["-sidewalk"],
+			"x_pos": ["-turn"]
 		}
 	},
+	"05_road": {
+		"sockets": {
+			"z_pos": ["-intersection"],
+			"x_neg": ["-sidewalk"],
+			"z_neg": ["-intersection"],
+			"x_pos": ["-intersection"]
+		}
+	},
+	"06_road": {
+		"sockets": {
+			"z_pos": ["-intersection"],
+			"x_neg": ["-intersection"],
+			"z_neg": ["-intersection"],
+			"x_pos": ["-intersection"]
+		}
+	},
+
+
+
 	"14_concrete": {
-		"slots": {
-			"z_neg": "f",
-			"x_pos": "f",
-			"z_pos": "f",
-			"x_neg": "f",
+		"sockets": {
+			"z_pos": ["sidewalk", "concrete"],
+			"x_neg": ["sidewalk", "concrete"],
+			"z_neg": ["sidewalk", "concrete"],
+			"x_pos": ["sidewalk", "concrete"]
 		}
 	},
 	"01_blue_corner": {
-		"slots": {
-			"z_neg": "f",
-			"x_pos": "f",
-			"z_pos": "f",
-			"x_neg": "f",
+		"sockets": {
+			"z_pos": ["concrete"],
+			"x_neg": ["sidewalk"],
+			"z_neg": ["sidewalk"],
+			"x_pos": ["concrete"]
 		}
 	}
 }

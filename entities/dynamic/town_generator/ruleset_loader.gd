@@ -18,13 +18,13 @@ static func socket_prototypes(prototypes: Dictionary) -> Dictionary:
 	for this in prototypes:
 		var neighbours = {"z_neg": [], "z_pos": [], "x_pos": [], "x_neg": []}
 		for other in prototypes:
-			if (prototypes[this].slots.z_pos == prototypes[other].slots.z_neg):
+			if (any_match(prototypes[this].sockets.z_pos, prototypes[other].sockets.z_neg)):
 				neighbours.z_pos.append(other)
-			if (prototypes[this].slots.z_neg == prototypes[other].slots.z_pos):
+			if (any_match(prototypes[this].sockets.z_neg, prototypes[other].sockets.z_pos)):
 				neighbours.z_neg.append(other)
-			if (prototypes[this].slots.x_pos == prototypes[other].slots.x_neg):
+			if (any_match(prototypes[this].sockets.x_pos, prototypes[other].sockets.x_neg)):
 				neighbours.x_pos.append(other)
-			if (prototypes[this].slots.x_neg == prototypes[other].slots.x_pos):
+			if (any_match(prototypes[this].sockets.x_neg, prototypes[other].sockets.x_pos)):
 				neighbours.x_neg.append(other)
 		result.set(this, {})
 		result[this].set("name", prototypes[this].name)
@@ -35,19 +35,21 @@ static func socket_prototypes(prototypes: Dictionary) -> Dictionary:
 static func rotate_prototypes(prototypes: Dictionary) -> Dictionary:
 	var result = {}
 	for p in prototypes:
-		var slots = prototypes[p].slots.values()
+		var sockets = prototypes[p].sockets.values()
+		for socket in sockets:
+			socket.sort()
 
 		var shifts = [0, 1, 2, 3]
-		if (slots[0] == slots[1] and slots[0] == slots[2] and slots[0] == slots[3]):
+		if (sockets[0] == sockets[1] and sockets[0] == sockets[2] and sockets[0] == sockets[3]):
 			shifts = [0]
-		if (slots[0] == slots[2] and slots[1] == slots[3] and slots[0] != slots[1]):
+		if (sockets[0] == sockets[2] and sockets[1] == sockets[3] and sockets[0] != sockets[1]):
 			shifts = [0, 1]
 
 		for shift in shifts:
 			var obj = prototypes[p].duplicate()
 			obj.set("name", p)
 			obj.set("rotation", shift)
-			obj.set("slots", rotate_values(obj.slots, shift))
+			obj.set("sockets", rotate_values(obj.sockets, shift))
 			result.set(p + "_" + str(shift), obj)
 	return result
 
@@ -61,3 +63,50 @@ static func rotate_values(obj: Dictionary, shift: int) -> Dictionary:
 	for i in n:
 		result[keys[i]] = values[(i + shift) % n]
 	return result
+
+static func any_match(a: Array, b: Array) -> bool:
+	for item in a:
+		var prefix = item[0]
+		if (prefix != "+" and prefix != "-"):
+			if (b.has(item) or (b.has("-" + item))):
+				return true
+		if (prefix == "+"):
+			if (b.has("-" + item.substr(1))):
+				return true
+		if (prefix == "-"):
+			if (b.has(item.substr(1)) or (b.has("+" + item.substr(1)))):
+				return true
+	return false
+
+# "sea": {
+# 	"sockets": {
+# 		"z_pos": ["sea"],
+# 		"x_neg": ["sea"],
+# 		"z_neg": ["sea"],
+# 		"x_pos": ["sea"]
+# 	}
+# },
+# "33_border": {
+# 	"sockets": {
+# 		"z_pos": ["border"],
+# 		"x_neg": ["sea"],
+# 		"z_neg": ["border"],
+# 		"x_pos": ["sidewalk"]
+# 	}
+# },
+# "34_border": {
+# 	"sockets": {
+# 		"z_pos": ["sidewalk"],
+# 		"x_neg": ["border"],
+# 		"z_neg": ["border"],
+# 		"x_pos": ["sidewalk"]
+# 	}
+# },
+# "35_border": {
+# 	"sockets": {
+# 		"z_pos": ["border"],
+# 		"x_neg": ["sea"],
+# 		"z_neg": ["sea"],
+# 		"x_pos": ["border"]
+# 	}
+# }
