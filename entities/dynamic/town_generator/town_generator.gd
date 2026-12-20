@@ -15,9 +15,8 @@ class_name TownGenerator
 
 func _ready() -> void:
 	var wfc = WaveFunctionCollapse.new()
-	#var p = wfc.load_prototypes()
-	#print(wfc.match_prototypes(wfc.permutate_prototypes(p)))
-	print(wfc.solve(Vector2i(5, 5)))
+	var grid = wfc.solve(Vector2i(2, 2))
+	wfc.print_grid()
 	
 	#var positions = BUILDING_GRID_MAP.get_used_cells() + FLOOR_GRID_MAP.get_used_cells()
 	#BUILDING_GRID_MAP.clear()
@@ -28,28 +27,34 @@ func _ready() -> void:
 		#var index = random.randi() % n
 		#set_cell(position, index)
 
-func id_to_map(id: int) -> Array:
-	var nb = BUILDING_MESH_LIBRARY.get_item_count()
-	if (id == GridMap.INVALID_CELL_ITEM):
-		return [id, 0]
-	if (id < nb):
-		return [id, BUILDING_GRID_MAP]
-	else:
-		return [id - nb, FLOOR_GRID_MAP]
+# func set_cell(position: Vector3i, name: String) -> void:
+# 	var index = -1
+# 	var map = -1
+# 	for x in [[BUILDING_GRID_MAP, BUILDING_MESH_LIBRARY], [FLOOR_GRID_MAP, FLOOR_MESH_LIBRARY]]:
+# 		if (x[1] !=)
+# 	map.set_cell(position, index)
+
+# func id_to_map(id: int) -> Array:
+# 	var nb = BUILDING_MESH_LIBRARY.get_item_count()
+# 	if (id == GridMap.INVALID_CELL_ITEM):
+# 		return [id, 0]
+# 	if (id < nb):
+# 		return [id, BUILDING_GRID_MAP]
+# 	else:
+# 		return [id - nb, FLOOR_GRID_MAP]
 		
-func map_to_id(index: int, map: GridMap) -> int:
-	var nb = BUILDING_MESH_LIBRARY.get_item_count()
-	if (index == GridMap.INVALID_CELL_ITEM):
-		return index
-	if (map == BUILDING_GRID_MAP):
-		return index
-	else:
-		return index + nb
+# func map_to_id(index: int, map: GridMap) -> int:
+# 	var nb = BUILDING_MESH_LIBRARY.get_item_count()
+# 	if (index == GridMap.INVALID_CELL_ITEM):
+# 		return index
+# 	if (map == BUILDING_GRID_MAP):
+# 		return index
+# 	else:
+# 		return index + nb
 	
-func set_cell(position: Vector3i, id: int) -> void:
-	var index_map = id_to_map(id)
-	index_map[1].set_cell_item(position, index_map[0])
+# func set_cell(position: Vector3i, id: int) -> void:
+# 	var index_map = id_to_map(id)
+# 	index_map[1].set_cell_item(position, index_map[0])
 	
-func get_item_count() -> int:
-	return BUILDING_MESH_LIBRARY.get_item_count() + FLOOR_MESH_LIBRARY.get_item_count()
-	
+# func get_item_count() -> int:
+# 	return BUILDING_MESH_LIBRARY.get_item_count() + FLOOR_MESH_LIBRARY.get_item_count()
