@@ -1,20 +1,20 @@
 extends Node
 const Ruleset = preload("res://entities/dynamic/town_generator/ruleset_loader.gd")
 
-var grid
-var prototypes = null
+var grid = null
 
 func _init(filename: String, size: Vector2i):
 	var prototypes = Ruleset.load_ruleset(filename)
-	initialize(size, prototypes)
+	grid = initialize(size, prototypes)
 
 func initialize(size: Vector2i, prototypes: Dictionary):
-	grid = []
+	var new_grid = []
 	for y in range(size.y):
 		var row = []
 		for x in range(size.x):
 			row.append(prototypes.duplicate())
-		grid.append(row)
+		new_grid.append(row)
+	return new_grid
 
 func print_grid():
 	var result = "[\n"
@@ -31,10 +31,24 @@ func print_grid():
 	result += "]"
 	print(result)
 
+func collapse_edge(name: String):
+	var size = Vector2i(len(grid[0]), len(grid))
+	for x in range(size.x):
+		collapse(Vector2i(x, 0), name)
+		propagate(Vector2i(x, 0))
+		collapse(Vector2i(x, size.y - 1), name)
+		propagate(Vector2i(x, size.y - 1))
+	for y in range(1, size.y - 1):
+		# print(grid[0][y])
+		collapse(Vector2i(0, y), name)
+		propagate(Vector2i(0, y))
+		collapse(Vector2i(size.x - 1, y), name)
+		propagate(Vector2i(size.x - 1, y))
+
 func solve() -> Array:
 	while not is_collapsed():
 		var coords = get_min_entropy_coords()
-		collapse_at(coords)
+		collapse(coords)
 		propagate(coords)
 	return grid
 
@@ -65,12 +79,21 @@ func get_min_entropy_coords() -> Vector2i:
 	var index = random.randi() % len(ties)
 	return ties[index]
 
-func collapse_at(position: Vector2i):
-	var random = RandomNumberGenerator.new()
-	var cell = grid[position.y][position.x]
-	var keys = cell.keys()
-	var index = random.randi() % len(keys)
-	grid[position.y][position.x] = {keys[index]: cell[keys[index]]}
+func collapse(position: Vector2i, name = null):
+	if name == null:
+		var random = RandomNumberGenerator.new()
+		var cell = grid[position.y][position.x]
+		var keys = cell.keys()
+		var index = random.randi() % len(keys)
+		grid[position.y][position.x] = {keys[index]: cell[keys[index]]}
+	else:
+		var cell = grid[position.y][position.x]
+		for key in cell.keys():
+			if (cell[key].name == name):
+				grid[position.y][position.x] = {key: cell[key]}
+				return
+		print(cell.keys())	
+		assert(false, "ERROR: Collapse prototype name not found")
 
 func propagate(position: Vector2i):
 	var stack = [position]
@@ -123,4 +146,7 @@ func get_possible_neighbours(current: Vector2i, offset: Vector2i) -> Array:
 	return neighbours
 
 func constrain(position: Vector2i, key: String):
+	if (len(grid[position.y][position.x].keys()) == 1):
+		return
 	grid[position.y][position.x].erase(key)
+	assert(len(grid[position.y][position.x].keys()) > 0, "ERROR: Constrain removed all prototypes from cell")

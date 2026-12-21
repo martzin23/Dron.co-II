@@ -44,10 +44,10 @@
 
 	"14_concrete": {
 		"sockets": {
-			"z_pos": ["sidewalk", "concrete"],
-			"x_neg": ["sidewalk", "concrete"],
-			"z_neg": ["sidewalk", "concrete"],
-			"x_pos": ["sidewalk", "concrete"]
+			"z_pos": ["sidewalk", "concrete", "border"],
+			"x_neg": ["sidewalk", "concrete", "border"],
+			"z_neg": ["sidewalk", "concrete", "border"],
+			"x_pos": ["sidewalk", "concrete", "border"]
 		}
 	},
 	"01_blue_corner": {
@@ -56,6 +56,41 @@
 			"x_neg": ["sidewalk"],
 			"z_neg": ["sidewalk"],
 			"x_pos": ["concrete"]
+		}
+	},
+
+
+	
+	"sea": {
+		"sockets": {
+			"z_pos": ["sea"],
+			"x_neg": ["sea"],
+			"z_neg": ["sea"],
+			"x_pos": ["sea"]
+		}
+	},
+	"33_border": {
+		"sockets": {
+			"z_pos": ["wall"],
+			"x_neg": ["-border"],
+			"z_neg": ["wall"],
+			"x_pos": ["-sea"]
+		}
+	},
+	"34_border": {
+		"sockets": {
+			"z_pos": ["wall"],
+			"x_neg": ["-border"],
+			"z_neg": ["-border"],
+			"x_pos": ["wall"]
+		}
+	},
+	"35_border": {
+		"sockets": {
+			"z_pos": ["-sea"],
+			"x_neg": ["-wall"],
+			"z_neg": ["-wall"],
+			"x_pos": ["-sea"]
 		}
 	}
 }

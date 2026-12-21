@@ -77,36 +77,3 @@ static func any_match(a: Array, b: Array) -> bool:
 			if (b.has(item.substr(1)) or (b.has("+" + item.substr(1)))):
 				return true
 	return false
-
-# "sea": {
-# 	"sockets": {
-# 		"z_pos": ["sea"],
-# 		"x_neg": ["sea"],
-# 		"z_neg": ["sea"],
-# 		"x_pos": ["sea"]
-# 	}
-# },
-# "33_border": {
-# 	"sockets": {
-# 		"z_pos": ["border"],
-# 		"x_neg": ["sea"],
-# 		"z_neg": ["border"],
-# 		"x_pos": ["sidewalk"]
-# 	}
-# },
-# "34_border": {
-# 	"sockets": {
-# 		"z_pos": ["sidewalk"],
-# 		"x_neg": ["border"],
-# 		"z_neg": ["border"],
-# 		"x_pos": ["sidewalk"]
-# 	}
-# },
-# "35_border": {
-# 	"sockets": {
-# 		"z_pos": ["border"],
-# 		"x_neg": ["sea"],
-# 		"z_neg": ["sea"],
-# 		"x_pos": ["border"]
-# 	}
-# }

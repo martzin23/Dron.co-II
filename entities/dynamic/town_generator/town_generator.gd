@@ -19,7 +19,9 @@ func _ready() -> void:
 	FLOOR_GRID_MAP.clear()
 	PROP_GRID_MAP.clear()
 
-	var wfc = WaveFunctionCollapse.new("res://entities/dynamic/town_generator/ruleset.json", Vector2i(15, 15))
+	var wfc = WaveFunctionCollapse.new("res://entities/dynamic/town_generator/ruleset.json", Vector2i(50, 50))
+	wfc.collapse_edge("sea")
+	# wfc.collapse_edge("14_concrete")
 	var grid = wfc.solve()
 	set_grid(grid)
 
