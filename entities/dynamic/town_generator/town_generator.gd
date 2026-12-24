@@ -12,17 +12,20 @@ const WaveFunctionCollapse = preload("res://entities/dynamic/town_generator/wave
 @export var FLOOR_MESH_LIBRARY : MeshLibrary
 @export var PROP_MESH_LIBRARY : MeshLibrary
 @export_subgroup("Parameters")
-@export var SIZE : int
+@export var SIZE : Vector2i = Vector2i(20, 20)
 
+@warning_ignore_start("shadowed_variable")
 func _ready() -> void:
 	BUILDING_GRID_MAP.clear()
 	FLOOR_GRID_MAP.clear()
 	PROP_GRID_MAP.clear()
 
-	var wfc = WaveFunctionCollapse.new("res://entities/dynamic/town_generator/ruleset.json", Vector2i(50, 50))
+	var wfc = WaveFunctionCollapse.new("res://entities/dynamic/town_generator/ruleset.json", SIZE)
 	wfc.collapse_edge("sea")
-	# wfc.collapse_edge("14_concrete")
+	wfc.collapse(SIZE/2, "14_concrete")
+	wfc.propagate(SIZE/2)
 	var grid = wfc.solve()
+	grid = remove_islands(grid)
 	set_grid(grid)
 
 func set_grid(grid):
@@ -55,3 +58,49 @@ func get_library(name: String):
 		if (x.find_item_by_name(name) != -1):
 			return x
 	return FLOOR_MESH_LIBRARY
+	
+func remove_islands(grid: Array):
+	var size = Vector2i(len(grid[0]), len(grid))
+	var sea = grid[0][0].duplicate()
+
+	var named_grid = []
+	for y in range(size.y):
+		var temp = []
+		for x in range(size.x):
+			temp.append(grid[y][x][grid[y][x].keys()[0]].name)
+		named_grid.append(temp)
+
+	var mask = []
+	for y in range(size.y):
+		var temp = []
+		for x in range(size.x):
+			temp.append(false)
+		mask.append(temp)
+
+	iterate_over_island(named_grid, func(x): mask[x.y][x.x] = true, size/2, "sea")
+		
+	for y in range(size.y):
+		for x in range(size.x):
+			if (not mask[y][x]):
+				grid[y][x] = sea
+
+	return grid
+
+func iterate_over_island(grid: Array, function, start: Vector2i, sea: String, visited: Array = []):
+	var size = Vector2i(len(grid[0]), len(grid))
+	var neighbors = []
+	if (start.x > 0):
+		neighbors.append(start + Vector2i(-1, 0))
+	if (start.x < size.x - 1):
+		neighbors.append(start + Vector2i(1, 0))
+	if (start.y > 0):
+		neighbors.append(start + Vector2i(0, -1))
+	if (start.y < size.y - 1):
+		neighbors.append(start + Vector2i(0, 1))
+
+	visited.append(start)
+	function.call(start)
+	for n in neighbors:
+		var cell = grid[n.y][n.x]
+		if (cell != sea and n not in visited):
+			iterate_over_island(grid, function, n, sea, visited)

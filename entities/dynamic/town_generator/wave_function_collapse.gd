@@ -7,6 +7,12 @@ func _init(filename: String, size: Vector2i):
 	var prototypes = Ruleset.load_ruleset(filename)
 	grid = initialize(size, prototypes)
 
+func set_grid(x: Array):
+	grid = x
+
+func get_grid():
+	return grid
+
 func initialize(size: Vector2i, prototypes: Dictionary):
 	var new_grid = []
 	for y in range(size.y):
@@ -39,7 +45,6 @@ func collapse_edge(name: String):
 		collapse(Vector2i(x, size.y - 1), name)
 		propagate(Vector2i(x, size.y - 1))
 	for y in range(1, size.y - 1):
-		# print(grid[0][y])
 		collapse(Vector2i(0, y), name)
 		propagate(Vector2i(0, y))
 		collapse(Vector2i(size.x - 1, y), name)
