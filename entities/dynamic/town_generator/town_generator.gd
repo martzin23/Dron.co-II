@@ -8,8 +8,8 @@ const WFC = preload("res://entities/dynamic/town_generator/wave_function_collaps
 # longer border
 # prop system
 # prop rules
-# clean code
 # threaded generation
+# add seed
 # ui
 
 @warning_ignore_start("shadowed_variable_base_class")
@@ -25,32 +25,70 @@ const WFC = preload("res://entities/dynamic/town_generator/wave_function_collaps
 @export_subgroup("Parameters")
 @export var SIZE : Vector2i = Vector2i(20, 20)
 
+var thread: Thread
+
 func _ready() -> void:
 	BUILDING_GRID_MAP.clear()
 	FLOOR_GRID_MAP.clear()
 	PROP_GRID_MAP.clear()
 
+	thread = Thread.new()
+	thread.start(generate.bind(SIZE))
+
+func _exit_tree():
+	if thread and thread.is_started():
+		thread.wait_to_finish()
+
+func generate(size: Vector2i):
+	print("started")
 	var grid = WFC.initialize("res://entities/dynamic/town_generator/ruleset.json", SIZE)
+	# remove_prototypes(grid, "sea", 3)
 	collapse_edge(grid, "sea")
-	WFC.collapse(grid, SIZE/2, "14_concrete")
-	WFC.propagate(grid, SIZE/2)
-	WFC.solve(grid)
+	# whitelist_edge(grid, ["sea", "33_border", "34_border", "35_border"])
+	WFC.collapse(grid, size/2, "14_concrete")
+	WFC.propagate(grid, size/2)
+	print("setup finished")
+	
+	while not WFC.is_collapsed(grid):
+		var collapsed = WFC.step(grid)
+		set_cells.call_deferred(grid, collapsed)
+		print("set_cell")
+
 	remove_islands(grid)
+	finish.call_deferred(grid)
+
+func finish(grid: Array):
+	thread.wait_to_finish()
+	BUILDING_GRID_MAP.clear()
+	FLOOR_GRID_MAP.clear()
+	PROP_GRID_MAP.clear()
 	set_grid(grid)
+	print("finished")
 
 func set_grid(grid):
 	var size = Vector2i(len(grid[0]), len(grid))
 	for y in range(size.y):
 		for x in range(size.x):
-			var cell = grid[y][x][grid[y][x].keys()[0]]
-			var position = Vector2i(x - size.x/2, y - size.y/2)
-			var name = cell.name
-			var rotation = cell.rotation
-			set_cell(position, name, rotation)
-			if (get_map(name) == BUILDING_GRID_MAP):
-				set_cell(position, "14_concrete")
+			set_cell(grid, Vector2i(x,y))
 
-func set_cell(position: Vector2i, name: String, rotation = 0) -> void:
+func set_cells(grid: Array, positions: Array):
+	for p in positions: 
+		set_cell.call_deferred(grid, p)
+	
+func set_cell(grid: Array, position: Vector2i):
+	assert(len(grid[position.y][position.x].keys()) == 1, "ERROR: Cell is not collapsed")
+
+	var size = Vector2i(len(grid[0]), len(grid))
+	var cell = grid[position.y][position.x][grid[position.y][position.x].keys()[0]]
+	position = Vector2i(position.x - size.x/2, position.y - size.y/2)
+	var name = cell.name
+	var rotation = cell.rotation
+
+	set_map_cell(position, name, rotation)
+	if (get_map(name) == BUILDING_GRID_MAP):
+		set_map_cell(position, "14_concrete")
+
+func set_map_cell(position: Vector2i, name: String, rotation = 0) -> void:
 	var map = get_map(name)
 	var index = get_library(name).find_item_by_name(name)
 	var orientations = [0, 16, 10, 22]
@@ -127,4 +165,29 @@ func collapse_edge(grid: Array, name: String):
 		WFC.propagate(grid, Vector2i(0, y))
 		WFC.collapse(grid, Vector2i(size.x - 1, y), name)
 		WFC.propagate(grid, Vector2i(size.x - 1, y))
+	return grid
+
+func remove_prototypes(grid: Array, name: String, margin):
+	var size = Vector2i(len(grid[0]), len(grid))
+	for x in range(margin, size.x - margin):
+		for y in range(margin, size.y - margin):
+			var cell = grid[y][x]
+			for key in cell.keys():
+				if (cell[key].name == name):
+					cell.erase(key)
+
+func whitelist_edge(grid: Array, whitelist: Array):
+	var size = Vector2i(len(grid[0]), len(grid))
+	for x in range(size.x):
+		for y in [0, size.y - 1]:
+			var cell = grid[y][x]
+			for key in cell.keys():
+				if (cell[key].name not in whitelist):
+					cell.erase(key)
+	for y in range(1, size.y - 1):
+		for x in [0, size.x - 1]:
+			var cell = grid[y][x]
+			for key in cell.keys():
+				if (cell[key].name not in whitelist):
+					cell.erase(key)
 	return grid

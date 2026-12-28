@@ -40,6 +40,8 @@
 		}
 	},
 
+
+
 	"18_parking": {
 		"sockets": {
 			"z_neg": ["+sidewalk", "-border", "-building"],
@@ -75,7 +77,7 @@
 	"23_road": {
 		"sockets": {
 			"z_neg": ["road"],
-			"x_pos": ["+sidewalk", "-border", "-building"],
+			"x_pos": ["+sidewalk", "-building"],
 			"z_pos": ["road"],
 			"x_neg": ["-parking_sides"]
 		}
@@ -83,7 +85,7 @@
 	"24_road": {
 		"sockets": {
 			"z_neg": ["+parking_road_left"],
-			"x_pos": ["+sidewalk", "-border", "-building"],
+			"x_pos": ["+sidewalk", "-building"],
 			"z_pos": ["+parking_road_right"],
 			"x_neg": ["-parking_full"]
 		}
@@ -91,7 +93,7 @@
 	"25_road": {
 		"sockets": {
 			"z_neg": ["-parking_road_right", "+parking_road_left"],
-			"x_pos": ["+sidewalk", "-border", "-building"],
+			"x_pos": ["+sidewalk", "-building"],
 			"z_pos": ["road"],
 			"x_neg": ["-parking_left"]
 		}
@@ -99,7 +101,7 @@
 	"26_road": {
 		"sockets": {
 			"z_neg": ["road"],
-			"x_pos": ["+sidewalk", "-border", "-building"],
+			"x_pos": ["+sidewalk", "-building"],
 			"z_pos": ["-parking_road_left", "+parking_road_right"],
 			"x_neg": ["-parking_right"]
 		}
@@ -242,22 +244,31 @@
 
 
 
-	"16_concrete": {
-		"sockets": {
-			"z_neg": ["-sidewalk"],
-			"x_pos": ["-building"],
-			"z_pos": ["-border"],
-			"x_neg": ["-building"]
-		}
-	},
 	"14_concrete": {
 		"sockets": {
 			"z_neg": ["-building"],
 			"x_pos": ["-sidewalk"],
-			"z_pos": ["-sidewalk"],
+			"z_pos": ["-sidewalk", "-building"],
 			"x_neg": ["-sidewalk"]
 		}
 	},
+	"15_concrete": {
+		"sockets": {
+			"z_neg": ["-market"],
+			"x_pos": ["-building", "-market"],
+			"z_pos": ["-market"],
+			"x_neg": ["-building", "-market"]
+		}
+	},
+	"16_concrete": {
+		"sockets": {
+			"z_neg": ["-building", "-blue", "-brown", "-gray", "-orange", "-red", "-yellow"],
+			"x_pos": ["-border", "market"],
+			"z_pos": ["-building", "-blue", "-brown", "-gray", "-orange", "-red", "-yellow"],
+			"x_neg": ["-sidewalk", "market"]
+		}
+	},
+
 
 
 	"01_blue_corner": {

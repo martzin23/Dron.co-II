@@ -28,10 +28,17 @@ static func print_grid(grid: Array):
 
 static func solve(grid: Array):
 	while not is_collapsed(grid):
-		var coords = get_min_entropy_coords(grid)
-		collapse(grid, coords)
-		propagate(grid, coords)
+		var position = get_min_entropy_coords(grid)
+		collapse(grid, position)
+		propagate(grid, position)
 	return grid
+
+static func step(grid: Array):
+	var collapsed = []
+	var position = get_min_entropy_coords(grid)
+	collapsed.append(collapse(grid, position))
+	collapsed += (propagate(grid, position))
+	return collapsed
 
 static func is_collapsed(grid: Array) -> bool:
 	var size = Vector2i(len(grid[0]), len(grid))
@@ -67,18 +74,20 @@ static func collapse(grid: Array, position: Vector2i, name = null):
 		var keys = cell.keys()
 		var index = random.randi() % len(keys)
 		grid[position.y][position.x] = {keys[index]: cell[keys[index]]}
-		return grid
+		return position
 	else:
 		var cell = grid[position.y][position.x]
 		for key in cell.keys():
 			if (cell[key].name == name):
 				grid[position.y][position.x] = {key: cell[key]}
-				return grid
+				return position
 		print(cell.keys())	
 		assert(false, "ERROR: Collapse prototype name not found")
 
 static func propagate(grid: Array, position: Vector2i):
 	var stack = [position]
+	var collapsed = []
+
 	while len(stack) > 0:
 		var curr = stack.pop_back()
 		for d in valid_dirs(grid, curr):
@@ -90,9 +99,11 @@ static func propagate(grid: Array, position: Vector2i):
 			for other_prototype in other_prototypes:
 				if not other_prototype in neighbours:
 					constrain(grid, other, other_prototype)
+					if (len(grid[other.y][other.x].keys()) == 1):
+						collapsed.append(other)
 					if not other in stack:
 						stack.append(other)
-	return grid
+	return collapsed
 
 static func valid_dirs(grid: Array, position: Vector2i) -> Array:
 	var directions = []
