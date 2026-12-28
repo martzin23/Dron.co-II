@@ -254,18 +254,18 @@
 	},
 	"15_concrete": {
 		"sockets": {
-			"z_neg": ["-market"],
-			"x_pos": ["-building", "-market"],
-			"z_pos": ["-market"],
-			"x_neg": ["-building", "-market"]
+			"z_neg": ["-square"],
+			"x_pos": ["-square", "-sidewalk", "-building"],
+			"z_pos": ["-square", "-sidewalk", "-building"],
+			"x_neg": ["-square", "-sidewalk", "-building"]
 		}
 	},
 	"16_concrete": {
 		"sockets": {
-			"z_neg": ["-building", "-blue", "-brown", "-gray", "-orange", "-red", "-yellow"],
-			"x_pos": ["-border", "market"],
-			"z_pos": ["-building", "-blue", "-brown", "-gray", "-orange", "-red", "-yellow"],
-			"x_neg": ["-sidewalk", "market"]
+			"z_neg": ["-sidewalk", "-building"],
+			"x_pos": ["square"],
+			"z_pos": ["-sidewalk", "-building"],
+			"x_neg": ["-sidewalk", "-building"]
 		}
 	},
 
