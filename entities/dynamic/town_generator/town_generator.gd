@@ -1,8 +1,19 @@
 @icon("./TownGenerator.png")
 extends Node
 class_name TownGenerator
-const WaveFunctionCollapse = preload("res://entities/dynamic/town_generator/wave_function_collapse.gd")
+const WFC = preload("res://entities/dynamic/town_generator/wave_function_collapse.gd")
 
+# TODO
+# market
+# longer border
+# prop system
+# prop rules
+# clean code
+# threaded generation
+# ui
+
+@warning_ignore_start("shadowed_variable_base_class")
+@warning_ignore_start("integer_division")
 @export_subgroup("Grid Maps")
 @export var BUILDING_GRID_MAP : GridMap
 @export var FLOOR_GRID_MAP : GridMap
@@ -14,18 +25,17 @@ const WaveFunctionCollapse = preload("res://entities/dynamic/town_generator/wave
 @export_subgroup("Parameters")
 @export var SIZE : Vector2i = Vector2i(20, 20)
 
-@warning_ignore_start("shadowed_variable")
 func _ready() -> void:
 	BUILDING_GRID_MAP.clear()
 	FLOOR_GRID_MAP.clear()
 	PROP_GRID_MAP.clear()
 
-	var wfc = WaveFunctionCollapse.new("res://entities/dynamic/town_generator/ruleset.json", SIZE)
-	wfc.collapse_edge("sea")
-	wfc.collapse(SIZE/2, "14_concrete")
-	wfc.propagate(SIZE/2)
-	var grid = wfc.solve()
-	grid = remove_islands(grid)
+	var grid = WFC.initialize("res://entities/dynamic/town_generator/ruleset.json", SIZE)
+	collapse_edge(grid, "sea")
+	WFC.collapse(grid, SIZE/2, "14_concrete")
+	WFC.propagate(grid, SIZE/2)
+	WFC.solve(grid)
+	remove_islands(grid)
 	set_grid(grid)
 
 func set_grid(grid):
@@ -104,3 +114,17 @@ func iterate_over_island(grid: Array, function, start: Vector2i, sea: String, vi
 		var cell = grid[n.y][n.x]
 		if (cell != sea and n not in visited):
 			iterate_over_island(grid, function, n, sea, visited)
+
+func collapse_edge(grid: Array, name: String):
+	var size = Vector2i(len(grid[0]), len(grid))
+	for x in range(size.x):
+		WFC.collapse(grid, Vector2i(x, 0), name)
+		WFC.propagate(grid, Vector2i(x, 0))
+		WFC.collapse(grid, Vector2i(x, size.y - 1), name)
+		WFC.propagate(grid, Vector2i(x, size.y - 1))
+	for y in range(1, size.y - 1):
+		WFC.collapse(grid, Vector2i(0, y), name)
+		WFC.propagate(grid, Vector2i(0, y))
+		WFC.collapse(grid, Vector2i(size.x - 1, y), name)
+		WFC.propagate(grid, Vector2i(size.x - 1, y))
+	return grid
