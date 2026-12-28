@@ -4,7 +4,6 @@ class_name TownGenerator
 const WFC = preload("res://entities/dynamic/town_generator/wave_function_collapse.gd")
 
 # TODO
-# market
 # prop system
 # prop rules
 # optimisation

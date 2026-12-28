@@ -8,6 +8,7 @@
 [node name="Town" type="Node3D" unique_id=586511930]
 
 [node name="BuildingGridMap" type="GridMap" parent="." unique_id=1358928978]
+visible = false
 mesh_library = ExtResource("43_me5gh")
 cell_size = Vector3(10, 10, 10)
 cell_octant_size = 128
@@ -18,6 +19,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="FloorGridMap" type="GridMap" parent="." unique_id=1811919807]
+visible = false
 mesh_library = ExtResource("44_212ta")
 cell_size = Vector3(10, 10, 10)
 cell_octant_size = 128
@@ -28,6 +30,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="PropGridMap" type="GridMap" parent="." unique_id=1740426225]
+visible = false
 mesh_library = ExtResource("3_ms2es")
 cell_size = Vector3(2.5, 2.5, 2.5)
 cell_octant_size = 128
@@ -45,3 +48,26 @@ PROP_GRID_MAP = NodePath("../PropGridMap")
 BUILDING_MESH_LIBRARY = ExtResource("43_me5gh")
 FLOOR_MESH_LIBRARY = ExtResource("44_212ta")
 PROP_MESH_LIBRARY = ExtResource("3_ms2es")
+SIZE = Vector2i(15, 15)
+
+[node name="PropTemplates" type="GridMap" parent="." unique_id=441139925]
+mesh_library = ExtResource("3_ms2es")
+cell_size = Vector3(2.5, 2.5, 2.5)
+cell_octant_size = 128
+cell_center_y = false
+collision_layer = 0
+collision_mask = 0
+data = {
+"cells": PackedInt32Array(65532, 4, 13)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="FloorTemplates" type="GridMap" parent="." unique_id=1607036877]
+mesh_library = ExtResource("44_212ta")
+cell_size = Vector3(10, 10, 10)
+cell_octant_size = 128
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65535, 0, 0, 65535, 1, 2, 65535, 2, 4, 65535, 3, 5)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
