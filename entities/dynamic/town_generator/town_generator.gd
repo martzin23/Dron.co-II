@@ -5,11 +5,10 @@ const WFC = preload("res://entities/dynamic/town_generator/wave_function_collaps
 
 # TODO
 # market
-# longer border
 # prop system
 # prop rules
-# threaded generation
-# add seed
+# optimisation
+# fix bug
 # ui
 
 @warning_ignore_start("shadowed_variable_base_class")
@@ -41,12 +40,12 @@ func _exit_tree():
 
 func generate(size: Vector2i):
 	print("started")
-	var grid = WFC.initialize("res://entities/dynamic/town_generator/ruleset.json", SIZE)
+	var grid = WFC.initialize("res://entities/dynamic/town_generator/ruleset.json", size, 1)
 	# remove_prototypes(grid, "sea", 3)
-	collapse_edge(grid, "sea")
-	# whitelist_edge(grid, ["sea", "33_border", "34_border", "35_border"])
-	WFC.collapse(grid, size/2, "14_concrete")
-	WFC.propagate(grid, size/2)
+	# collapse_edge(grid, "sea")
+	whitelist_edge(grid)
+	# WFC.collapse(grid, size/2, "14_concrete")
+	# WFC.propagate(grid, size/2)
 	print("setup finished")
 	
 	while not WFC.is_collapsed(grid):
@@ -109,7 +108,7 @@ func get_library(name: String):
 	
 func remove_islands(grid: Array):
 	var size = Vector2i(len(grid[0]), len(grid))
-	var sea = grid[0][0].duplicate()
+	var sea = {"sea_0":{name="sea",rotation=0}}
 
 	var named_grid = []
 	for y in range(size.y):
@@ -176,18 +175,24 @@ func remove_prototypes(grid: Array, name: String, margin):
 				if (cell[key].name == name):
 					cell.erase(key)
 
-func whitelist_edge(grid: Array, whitelist: Array):
+func whitelist_edge(grid: Array):
+	var whitelist_cell = func(grid, position, whitelist):
+		var cell = grid[position.y][position.x]
+		for key in cell.keys():
+			if (key not in whitelist):
+				cell.erase(key)
+
 	var size = Vector2i(len(grid[0]), len(grid))
-	for x in range(size.x):
-		for y in [0, size.y - 1]:
-			var cell = grid[y][x]
-			for key in cell.keys():
-				if (cell[key].name not in whitelist):
-					cell.erase(key)
-	for y in range(1, size.y - 1):
-		for x in [0, size.x - 1]:
-			var cell = grid[y][x]
-			for key in cell.keys():
-				if (cell[key].name not in whitelist):
-					cell.erase(key)
+
+	whitelist_cell.call(grid, Vector2i(0,0), ["sea_0", "35_border_2"])
+	whitelist_cell.call(grid, Vector2i(size.x-1,0), ["sea_0", "35_border_3"])
+	whitelist_cell.call(grid, Vector2i(size.x-1,size.y-1), ["sea_0", "35_border_0"])
+	whitelist_cell.call(grid, Vector2i(0,size.y-1), ["sea_0", "35_border_1"])
+	
+	for x in range(1, size.x-2):
+		whitelist_cell.call(grid, Vector2i(x,0), ["sea_0","33_border_1"])
+		whitelist_cell.call(grid, Vector2i(x,size.y-1), ["sea_0","33_border_3"])
+	for y in range(1, size.y-2):
+		whitelist_cell.call(grid, Vector2i(0,y), ["sea_0","33_border_2"])
+		whitelist_cell.call(grid, Vector2i(size.x-1,y), ["sea_0","33_border_0"])
 	return grid

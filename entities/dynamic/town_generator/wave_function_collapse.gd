@@ -1,7 +1,10 @@
 extends Node
 const Ruleset = preload("res://entities/dynamic/town_generator/ruleset_loader.gd")
+static var random = null
 
-static func initialize(filename: String, size: Vector2i):
+static func initialize(filename: String, size: Vector2i, seed = 0):
+	random = RandomNumberGenerator.new()
+	random.seed = hash(seed) 
 	var prototypes = Ruleset.load_ruleset(filename)
 	var new_grid = []
 	for y in range(size.y):
@@ -48,7 +51,7 @@ static func is_collapsed(grid: Array) -> bool:
 				return false
 	return true
 
-static func get_min_entropy_coords(grid: Array) -> Vector2i:
+static func get_min_entropy_coords(grid: Array, seed = 0) -> Vector2i:
 	var size = Vector2i(len(grid[0]), len(grid))
 	var ent_min = 10 ** 9
 	var pos_min = Vector2i(0, 0)
@@ -63,13 +66,11 @@ static func get_min_entropy_coords(grid: Array) -> Vector2i:
 				pos_min = Vector2i(x, y)
 				ties = [pos_min]
 
-	var random = RandomNumberGenerator.new()
 	var index = random.randi() % len(ties)
 	return ties[index]
 
-static func collapse(grid: Array, position: Vector2i, name = null):
+static func collapse(grid: Array, position: Vector2i, name = null, seed = 0):
 	if name == null:
-		var random = RandomNumberGenerator.new()
 		var cell = grid[position.y][position.x]
 		var keys = cell.keys()
 		var index = random.randi() % len(keys)
