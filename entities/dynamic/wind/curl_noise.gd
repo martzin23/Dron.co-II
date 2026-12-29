@@ -10,7 +10,7 @@ func _init(seed: int):
 		var n = FastNoiseLite.new()
 		n.noise_type = FastNoiseLite.TYPE_PERLIN
 		n.seed = seed + i
-		n.frequency = 0.1
+		n.frequency = 0.04
 		n.fractal_type = FastNoiseLite.FRACTAL_FBM
 		n.fractal_octaves = 3
 		n.fractal_gain = 0.3
@@ -108,14 +108,14 @@ func sample_curl_noise3d(position: Vector3, t:float) -> Vector3:
 	var x_minus_1 = sample_noise3d(1,Vector3(position.x-epsilon,position.y,position.z),t)
 	
 	#df0/dy
-	var y_plus_0 = sample_noise3d(2,Vector3(position.x,position.y+epsilon,position.z),t)
-	var y_minus_0 = sample_noise3d(2,Vector3(position.x,position.y-epsilon,position.z),t)
+	var y_plus_0 = sample_noise3d(0,Vector3(position.x,position.y+epsilon,position.z),t)
+	var y_minus_0 = sample_noise3d(0,Vector3(position.x,position.y-epsilon,position.z),t)
 	
 	var partial_x_1 = (x_plus_1-x_minus_1)/(2*epsilon)
-	var partial_x_2 = (x_plus_2-x_minus_2)/(2*epsilon)
-	var partial_y_2 = (y_plus_2-y_minus_2)/(2*epsilon)
-	var partial_y_0 = (y_plus_0-y_minus_0)/(2*epsilon)
-	var partial_z_0 = (z_plus_0-z_minus_0)/(2*epsilon)
+	var partial_x_2 = 0.3*(x_plus_2-x_minus_2)/(2*epsilon)
+	var partial_y_2 = 0.3*(y_plus_2-y_minus_2)/(2*epsilon)
+	var partial_y_0 = 0.3*(y_plus_0-y_minus_0)/(2*epsilon)
+	var partial_z_0 = 0.3*(z_plus_0-z_minus_0)/(2*epsilon)
 	var partial_z_1 = (z_plus_1-z_minus_1)/(2*epsilon)
 	return Vector3(partial_y_2-partial_z_1,partial_z_0-partial_x_2,partial_x_1-partial_y_0)
 	

@@ -8,7 +8,6 @@ var elapsed_time: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("Hello")
 	noise_generator1 = CurlNoise.new(1)
 	for i in range(21):
 		for j in range(21):
