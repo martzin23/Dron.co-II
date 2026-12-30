@@ -1,10 +1,14 @@
 extends Node
 const Ruleset = preload("res://entities/dynamic/town_generator/ruleset_loader.gd")
-static var random = null
+static var random
+@warning_ignore_start("shadowed_variable_base_class")
+@warning_ignore_start("shadowed_global_identifier")
 
 static func initialize(filename: String, size: Vector2i, seed = 0):
+	# fill the grid cells with all prototypes
 	random = RandomNumberGenerator.new()
 	random.seed = hash(seed) 
+
 	var prototypes = Ruleset.load_ruleset(filename)
 	var new_grid = []
 	for y in range(size.y):
@@ -15,6 +19,7 @@ static func initialize(filename: String, size: Vector2i, seed = 0):
 	return new_grid
 
 static func print_grid(grid: Array):
+	# print the grid prototype names (debug)
 	var result = "[\n"
 	var size = Vector2i(len(grid[0]), len(grid))
 	for y in range(size.y):
@@ -30,6 +35,7 @@ static func print_grid(grid: Array):
 	print(result)
 
 static func solve(grid: Array):
+	# run the algorithm
 	while not is_collapsed(grid):
 		var position = get_min_entropy_coords(grid)
 		collapse(grid, position)
@@ -37,6 +43,7 @@ static func solve(grid: Array):
 	return grid
 
 static func step(grid: Array):
+	# run a single step of the algorithm, return coordinates of changed cells
 	var collapsed = []
 	var position = get_min_entropy_coords(grid)
 	collapsed.append(collapse(grid, position))
@@ -44,6 +51,7 @@ static func step(grid: Array):
 	return collapsed
 
 static func is_collapsed(grid: Array) -> bool:
+	# is the entire grid collapsed
 	var size = Vector2i(len(grid[0]), len(grid))
 	for y in range(size.y):
 		for x in range(size.x):
@@ -51,7 +59,8 @@ static func is_collapsed(grid: Array) -> bool:
 				return false
 	return true
 
-static func get_min_entropy_coords(grid: Array, seed = 0) -> Vector2i:
+static func get_min_entropy_coords(grid: Array) -> Vector2i:
+	# return a cell position with the minimum ammount of prototypes, more than one are minimum, choose one at random
 	var size = Vector2i(len(grid[0]), len(grid))
 	var ent_min = 10 ** 9
 	var pos_min = Vector2i(0, 0)
@@ -69,7 +78,8 @@ static func get_min_entropy_coords(grid: Array, seed = 0) -> Vector2i:
 	var index = random.randi() % len(ties)
 	return ties[index]
 
-static func collapse(grid: Array, position: Vector2i, name = null, seed = 0):
+static func collapse(grid: Array, position: Vector2i, name = null):
+	# collapse a cell into one state, if given module name collapse it into that module
 	if name == null:
 		var cell = grid[position.y][position.x]
 		var keys = cell.keys()
@@ -86,6 +96,7 @@ static func collapse(grid: Array, position: Vector2i, name = null, seed = 0):
 		assert(false, "ERROR: Collapse prototype name not found")
 
 static func propagate(grid: Array, position: Vector2i):
+	# update the grid prototypes according to their neighbour constraints
 	var stack = [position]
 	var collapsed = []
 
@@ -107,6 +118,7 @@ static func propagate(grid: Array, position: Vector2i):
 	return collapsed
 
 static func valid_dirs(grid: Array, position: Vector2i) -> Array:
+	# return direction vector into a valid cell that isnt collapsed
 	var directions = []
 	var size = Vector2i(len(grid[0]), len(grid))
 	for offset in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
@@ -122,6 +134,7 @@ static func get_possibilities(grid: Array, position: Vector2i):
 	return grid[position.y][position.x]
 
 static func get_possible_neighbours(grid: Array, current: Vector2i, offset: Vector2i) -> Array:
+	# return all valid neighbours on given edge of a cell
 	var key = null
 	match offset:
 		Vector2i(0, 1):
@@ -141,6 +154,7 @@ static func get_possible_neighbours(grid: Array, current: Vector2i, offset: Vect
 	return neighbours
 
 static func constrain(grid: Array, position: Vector2i, key: String):
+	# remove prototype from cell by name
 	if (len(grid[position.y][position.x].keys()) == 1):
 		return
 	grid[position.y][position.x].erase(key)
