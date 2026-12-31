@@ -17,7 +17,6 @@ var packages_delivered := 0:
 @export var GAME_AREA: PlayerArea3D
 @export var SIGNAL_AREA: PlayerArea3D
 @export var WIND_AREA: PlayerArea3D
-@export var HEADQUARTERS: Headquarters
 @export var POINT_SPAWNER: DeliveryPointSpawner
 		
 func _ready() -> void:
@@ -43,14 +42,11 @@ func _ready() -> void:
 	INTERFACE.connect("on_start", Callable(GAME_TIMER, "start"))
 	# interface_start -> drone_movement
 	INTERFACE.connect("on_start", Callable(DRONE, "start"))
+	# interface_skip -> drone_camera
+	INTERFACE.connect("skipped_loading", Callable(DRONE, "focus_camera"))
 	
 	# point_spawner -> game_master
 	POINT_SPAWNER.connect("on_delivery", Callable(self, "deliver"))
-	# point_spawner -> headquarters
-	POINT_SPAWNER.connect("on_delivery", Callable(HEADQUARTERS, "delivery_state_toggle"))
-	
-	# headquarters -> point_spawner
-	HEADQUARTERS.connect("spawned_package", Callable(POINT_SPAWNER, "spawn_delivery_point"))
 	
 	# wind_area -> drone_windy
 	WIND_AREA.connect("on_player_entered", Callable(DRONE, "set_windy").bind(true))

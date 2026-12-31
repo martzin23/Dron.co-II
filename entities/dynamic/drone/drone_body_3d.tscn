@@ -80,7 +80,7 @@ emission_energy_multiplier = 3.0
 material = SubResource("StandardMaterial3D_mc8fn")
 size = Vector3(0.3, 1, 0.1)
 
-[node name="DroneBody3D" type="CharacterBody3D" unique_id=435269034 node_paths=PackedStringArray("MOVEMENT_COMPONENT", "BATTERY_COMPONENT", "DEATH_COMPONENT", "HOOK_COMPONENT", "SOUND_COMPONENT", "CAMERA")]
+[node name="DroneBody3D" type="CharacterBody3D" unique_id=435269034 node_paths=PackedStringArray("MOVEMENT_COMPONENT", "BATTERY_COMPONENT", "DEATH_COMPONENT", "HOOK_COMPONENT", "SOUND_COMPONENT", "DEPLETION_TIMER", "CAMERA")]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_3aqr0")
@@ -89,13 +89,14 @@ BATTERY_COMPONENT = NodePath("BatteryComponent")
 DEATH_COMPONENT = NodePath("DeathComponent")
 HOOK_COMPONENT = NodePath("HookComponent")
 SOUND_COMPONENT = NodePath("SoundComponent")
+DEPLETION_TIMER = NodePath("BatteryComponent/DepletionTimer")
 CAMERA = NodePath("CameraAnchor/SpringArm3D/Camera3D")
 
 [node name="MovementComponent" type="Node" parent="." unique_id=2099652200 node_paths=PackedStringArray("DRONE")]
 script = ExtResource("5_aw4du")
 DRONE = NodePath("..")
 can_move = false
-SPEED = 100.0
+SPEED = 20.0
 ROTATE_SENSITIVITY = 1.5
 FRICTION = 0.98
 WIND_STRENGTH = 0.2
@@ -108,11 +109,9 @@ JOINT = NodePath("../Hook/Generic6DOFJoint3D")
 
 [node name="BatteryComponent" type="Node" parent="." unique_id=634061252]
 script = ExtResource("6_lakys")
-MAX_CHARGE = 1000.0
 
 [node name="DepletionTimer" type="Timer" parent="BatteryComponent" unique_id=102959181]
 wait_time = 0.1
-autostart = true
 
 [node name="DeathComponent" type="Node" parent="." unique_id=204546859 node_paths=PackedStringArray("MOVEMENT_COMPONENT")]
 script = ExtResource("5_i2hpc")

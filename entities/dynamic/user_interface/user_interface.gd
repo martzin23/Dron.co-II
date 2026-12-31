@@ -6,10 +6,10 @@ signal graphics_high()
 signal graphics_low()
 signal on_start()
 signal change_saturation(saturation: float)
+signal skipped_loading()
 enum Menu { MAIN_MENU, HUD, GAME_OVER }
 
 @export var START_AT := Menu.MAIN_MENU
-@export var DRONE: DroneBody3D
 @export_group("Private")
 @export_subgroup("Menus")
 @export var HUD: Control
@@ -133,4 +133,4 @@ func set_generating_visibility(value: bool) -> void:
 	START_BUTTON.visible = !value
 
 func skip_loading():
-	DRONE.focus_camera()
+	skipped_loading.emit()

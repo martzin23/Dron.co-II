@@ -8,6 +8,7 @@ class_name DroneBody3D
 @export var DEATH_COMPONENT: DeathComponent
 @export var HOOK_COMPONENT: HookComponent
 @export var SOUND_COMPONENT: SoundComponent
+@export var DEPLETION_TIMER: Timer
 @export var CAMERA: Camera3D
 
 signal charge_change(charge: float)
@@ -17,7 +18,8 @@ func _ready():
 	add_to_group("drone")  
 	
 func start():
-	MOVEMENT_COMPONENT.can_move = true;
+	MOVEMENT_COMPONENT.can_move = true
+	DEPLETION_TIMER.start()
 
 func _on_battery_component_charge_change(charge: float) -> void:
 	charge_change.emit(charge)

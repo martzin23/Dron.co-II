@@ -4,7 +4,8 @@ class_name TownGenerator
 
 # TODO
 # optimisation
-# poi placement
+# drone pos fix
+# death loop fix
 
 @export_subgroup("Parameters")
 @export var ENABLED := true
