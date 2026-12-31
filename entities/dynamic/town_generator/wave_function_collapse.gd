@@ -3,10 +3,11 @@ const Ruleset = preload("res://entities/dynamic/town_generator/ruleset_loader.gd
 static var random
 @warning_ignore_start("shadowed_global_identifier")
 
-static func initialize(filename: String, size: Vector2i, seed = 0):
+static func initialize(filename: String, size: Vector2i, seed = -1):
 	# fill the grid cells with all prototypes
 	random = RandomNumberGenerator.new()
-	random.seed = hash(seed) 
+	if (seed != -1):
+		random.seed = hash(seed) 
 
 	var prototypes = Ruleset.load_ruleset(filename)
 	var new_grid = []

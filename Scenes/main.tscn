@@ -34,7 +34,7 @@ size = 0.1
 section_length = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o6xl0"]
-size = Vector3(400, 79.19678, 440)
+size = Vector3(400, 79.197, 440)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tefeu"]
 size = Vector3(400, 40, 440)
@@ -80,10 +80,10 @@ trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_hptm8")
 draw_pass_1 = SubResource("RibbonTrailMesh_d1ilt")
 
-[node name="Town" parent="." unique_id=1848798687 node_paths=PackedStringArray("USER_INTERFACE", "POINTS_OF_INTREST_PARENT", "DELIVERY_POINT_PARENT", "DRONE", "GAME_AREA_COLLISION_SHAPE", "WIND_AREA_COLLISION_SHAPE", "SIGNAL_AREA_COLLISION_SHAPE") instance=ExtResource("2_0wfyh")]
+[node name="Town" parent="." unique_id=1848798687 node_paths=PackedStringArray("USER_INTERFACE", "POINTS_OF_INTREST_PARENT", "DELIVERY_MARKER_PARENT", "DRONE", "GAME_AREA_COLLISION_SHAPE", "WIND_AREA_COLLISION_SHAPE", "SIGNAL_AREA_COLLISION_SHAPE") instance=ExtResource("2_0wfyh")]
 USER_INTERFACE = NodePath("../UserInterface")
 POINTS_OF_INTREST_PARENT = NodePath("../PointsOfIntrest")
-DELIVERY_POINT_PARENT = NodePath("../DeliveryPointSpawner")
+DELIVERY_MARKER_PARENT = NodePath("../DeliveryPointSpawner")
 DRONE = NodePath("../DroneBody3D")
 GAME_AREA_COLLISION_SHAPE = NodePath("../Areas/GameArea/CollisionShape3D")
 WIND_AREA_COLLISION_SHAPE = NodePath("../Areas/WindArea/CollisionShape3D")
@@ -94,29 +94,29 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1
 current = true
 
 [node name="Areas" type="Node3D" parent="." unique_id=770876589]
-visible = false
 
 [node name="GameArea" parent="Areas" unique_id=1012347178 instance=ExtResource("7_o6xl0")]
 collision_mask = 10
-monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/GameArea" unique_id=1061071989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 25.401611, 20)
 shape = SubResource("BoxShape3D_o6xl0")
+debug_color = Color(0.99607843, 0, 0.21960784, 1)
 
 [node name="WindArea" parent="Areas" unique_id=1780650002 instance=ExtResource("7_o6xl0")]
-monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/WindArea" unique_id=95633166]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 37.5, 20)
 shape = SubResource("BoxShape3D_tefeu")
+debug_color = Color(0, 0.6313726, 0.48235294, 1)
 
 [node name="SignalArea" parent="Areas" unique_id=1080963813 instance=ExtResource("7_o6xl0")]
-monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Areas/SignalArea" unique_id=634921629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 23.5, 20)
 shape = SubResource("BoxShape3D_tipki")
+debug_color = Color(0, 0.54901963, 0.92941177, 1)
+debug_fill = false
 
 [node name="PointsOfIntrest" type="Node3D" parent="." unique_id=1232376639]
 

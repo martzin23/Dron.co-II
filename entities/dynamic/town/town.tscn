@@ -42,6 +42,7 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 [node name="TownGenerator" type="Node" parent="." unique_id=1813412983 node_paths=PackedStringArray("BUILDING_GRID_MAP", "FLOOR_GRID_MAP", "PROP_GRID_MAP", "PROP_TEMPLATES_GRID_MAP")]
 script = ExtResource("4_eruj1")
 SIZE = Vector2i(15, 15)
+SEED_ENABLED = false
 BUILDING_GRID_MAP = NodePath("../BuildingGridMap")
 FLOOR_GRID_MAP = NodePath("../FloorGridMap")
 PROP_GRID_MAP = NodePath("../PropGridMap")

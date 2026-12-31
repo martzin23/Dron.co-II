@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dskhfpxgdfoav"]
+[gd_scene format=3 uid="uid://dskhfpxgdfoav"]
 
 [ext_resource type="Script" uid="uid://y1usydfil6wr" path="res://entities/dynamic/headquarters/headquarters.gd" id="1_h8bg3"]
 [ext_resource type="PackedScene" uid="uid://bxla0ipmb0khh" path="res://entities/dynamic/headquarters/headquarters_model.glb" id="1_hj40l"]
@@ -6,28 +6,32 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8bg3"]
 size = Vector3(4, 4, 4)
 
-[node name="Headquarters" type="Node3D"]
+[node name="Headquarters" type="Node3D" unique_id=1069434326 node_paths=PackedStringArray("DRONE_SPAWN_POINT")]
 script = ExtResource("1_h8bg3")
+DRONE_SPAWN_POINT = NodePath("DroneSpawnPoint")
 
-[node name="Model" parent="." instance=ExtResource("1_hj40l")]
+[node name="Model" parent="." unique_id=1169155836 instance=ExtResource("1_hj40l")]
 
 [node name="headquarters_highlight" parent="Model" index="0"]
 visible = false
 cast_shadow = 0
 extra_cull_margin = 16384.0
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=1758192385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5121052, 9.173117, 2.501549)
 collision_mask = 8
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=529824480]
 shape = SubResource("BoxShape3D_h8bg3")
 
-[node name="PackageSpawnPoint" type="Marker3D" parent="."]
+[node name="PackageSpawnPoint" type="Marker3D" parent="." unique_id=59899584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5121052, 9.396713, 2.501549)
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 0.009999999999999998
+[node name="DroneSpawnPoint" type="Marker3D" parent="." unique_id=19973835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5121052, 5.3967133, -2.4984512)
+
+[node name="Timer" type="Timer" parent="." unique_id=1821809693]
+wait_time = 0.00999999999999999
 autostart = true
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

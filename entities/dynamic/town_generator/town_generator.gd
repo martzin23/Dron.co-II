@@ -4,12 +4,12 @@ class_name TownGenerator
 
 # TODO
 # optimisation
-# ui
 # poi placement
 
 @export_subgroup("Parameters")
 @export var ENABLED := true
 @export var SIZE := Vector2i(20, 20)
+@export var SEED_ENABLED := true
 @export var SEED := 0
 @export_subgroup("Grid Maps")
 @export var BUILDING_GRID_MAP : GridMap
@@ -34,7 +34,8 @@ func _ready() -> void:
 		return
 	prop_rules = load_json("res://entities/dynamic/town_generator/prop_rules.json")
 	random = RandomNumberGenerator.new()
-	random.seed = hash(seed) 
+	if (SEED_ENABLED):
+		random.seed = hash(seed) 
 
 	BUILDING_GRID_MAP.clear()
 	FLOOR_GRID_MAP.clear()
@@ -49,7 +50,7 @@ func _exit_tree():
 
 func generate(size: Vector2i):
 	# solve the grid and 
-	var grid = WFC.initialize("res://entities/dynamic/town_generator/ruleset.json", size, SEED)
+	var grid = WFC.initialize("res://entities/dynamic/town_generator/ruleset.json", size, SEED if SEED_ENABLED else -1)
 	whitelist_edge(grid)
 	WFC.collapse(grid, size/2., "14_concrete")
 	WFC.propagate(grid, size/2.)

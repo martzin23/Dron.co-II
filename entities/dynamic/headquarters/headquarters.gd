@@ -4,7 +4,9 @@ class_name Headquarters
 
 signal spawned_package()
 @onready var HIGHLIGHT_MESH: MeshInstance3D = $Model/headquarters_highlight
-@onready var MARKER = $PackageSpawnPoint
+@onready var PACKAGE_SPAWN_POINT = $PackageSpawnPoint
+#@onready var DRONE_SPAWN_POINT = $DroneSpawnPoint
+@export var DRONE_SPAWN_POINT: Node3D
 @onready var TIMER = $Timer
 @onready var package_scenes = [
 	preload("res://entities/dynamic/package/box_small.tscn"),
@@ -34,10 +36,13 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 func _on_timer_timeout() -> void:
 	if not has_package and not delivery_in_progress:
 		var package_instance = package_scenes[randi_range(0,package_scenes.size())-1].instantiate()
-		add_child(package_instance)
-		package_instance.global_position = MARKER.global_position
+		get_node("/root").add_child(package_instance)
+		package_instance.global_position = PACKAGE_SPAWN_POINT.global_position
 		has_package = true
 		spawned_package.emit()
 		
 func delivery_state_toggle():
 	delivery_in_progress = not delivery_in_progress
+
+func get_drone_spawn_marker() -> Marker3D:
+	return DRONE_SPAWN_POINT
