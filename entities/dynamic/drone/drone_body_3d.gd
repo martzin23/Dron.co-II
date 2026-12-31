@@ -8,6 +8,7 @@ class_name DroneBody3D
 @export var DEATH_COMPONENT: DeathComponent
 @export var HOOK_COMPONENT: HookComponent
 @export var SOUND_COMPONENT: SoundComponent
+@export var CAMERA: Camera3D
 
 signal charge_change(charge: float)
 signal on_death(death_message: String, animated: bool)
@@ -41,3 +42,6 @@ func die(death_message: String, animated = true):
 
 func _on_delivery_point_spawner_on_delivery() -> void:
 	SOUND_COMPONENT.sound_deliver.play()
+
+func focus_camera() -> void:
+	CAMERA.current = true

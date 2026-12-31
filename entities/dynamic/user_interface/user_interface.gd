@@ -9,6 +9,7 @@ signal change_saturation(saturation: float)
 enum Menu { MAIN_MENU, HUD, GAME_OVER }
 
 @export var START_AT := Menu.MAIN_MENU
+@export var DRONE: DroneBody3D
 @export_group("Private")
 @export_subgroup("Menus")
 @export var HUD: Control
@@ -20,6 +21,7 @@ enum Menu { MAIN_MENU, HUD, GAME_OVER }
 @export var GLOBAL_TIMER_LABEL: Label
 @export var DEATH_MESSAGE_LABEL: Label
 @export var TOTAL_DELIVERED_LABEL: Label
+@export var PROGRESS_LABEL: Label
 @export_subgroup("Warnings")
 @export var SIGNAL_WARNING: Control
 @export var BATTERY_WARNING: Control
@@ -28,6 +30,9 @@ enum Menu { MAIN_MENU, HUD, GAME_OVER }
 @export var STATIC_OVERLAY: Control
 @export var YOU_DIED_ANIMATION: AnimationPlayer
 @export var CONTROLS_MENU: Control
+@export var CONTROLS_BUTTON: Control
+@export var START_BUTTON: Control
+@export var GENERATING_CONTAINER: Control
 
 @onready var click_sound = $SoundButtonClick
 @onready var click_release_sound = $SoundButtonClickRelease
@@ -111,10 +116,21 @@ func set_death_screen(death_message:= "You died", animated := true):
 	
 func set_signal_warning(value: bool) -> void:
 	SIGNAL_WARNING.visible = value
-	STATIC_OVERLAY.visible = value;
+	STATIC_OVERLAY.visible = value
 	
 func set_wind_warning(value: bool) -> void:
-	WIND_WARNING.visible = value;
+	WIND_WARNING.visible = value
 	
-func set_controls(value: bool) -> void:
-	CONTROLS_MENU.visible = value;
+func set_controls_menu(value: bool) -> void:
+	CONTROLS_MENU.visible = value
+	CONTROLS_BUTTON.visible = !value
+
+func set_generating_progress(value: float) -> void:
+	PROGRESS_LABEL.text = "%d" % [int(value * 100)] + "%"
+	
+func set_generating_visibility(value: bool) -> void:
+	GENERATING_CONTAINER.visible = value
+	START_BUTTON.visible = !value
+
+func skip_loading():
+	DRONE.focus_camera()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=292 format=3 uid="uid://4hnmjoye7dw1"]
+[gd_scene format=3 uid="uid://4hnmjoye7dw1"]
 
 [ext_resource type="Script" uid="uid://bbtbfxm835u15" path="res://entities/dynamic/user_interface/user_interface.gd" id="1_gxmva"]
 [ext_resource type="PackedScene" uid="uid://g0sieg1khaeh" path="res://entities/dynamic/user_interface/warning_panel.tscn" id="3_ldin5"]
@@ -822,7 +822,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u5h55")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 15.0
 }]
@@ -1306,7 +1306,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uf55i")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 15.0
 }]
@@ -2049,12 +2049,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u6rql")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 15.0
 }]
 
-[node name="UserInterface" type="Control" node_paths=PackedStringArray("HUD", "MAIN_MENU", "GAME_OVER", "CHARGE_LABEL", "DELIVERY_LABEL", "GLOBAL_TIMER_LABEL", "DEATH_MESSAGE_LABEL", "TOTAL_DELIVERED_LABEL", "SIGNAL_WARNING", "BATTERY_WARNING", "WIND_WARNING", "STATIC_OVERLAY", "YOU_DIED_ANIMATION", "CONTROLS_MENU")]
+[node name="UserInterface" type="Control" unique_id=459799734 node_paths=PackedStringArray("HUD", "MAIN_MENU", "GAME_OVER", "CHARGE_LABEL", "DELIVERY_LABEL", "GLOBAL_TIMER_LABEL", "DEATH_MESSAGE_LABEL", "TOTAL_DELIVERED_LABEL", "PROGRESS_LABEL", "SIGNAL_WARNING", "BATTERY_WARNING", "WIND_WARNING", "STATIC_OVERLAY", "YOU_DIED_ANIMATION", "CONTROLS_MENU", "CONTROLS_BUTTON", "START_BUTTON", "GENERATING_CONTAINER")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -2070,14 +2070,18 @@ DELIVERY_LABEL = NodePath("HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisp
 GLOBAL_TIMER_LABEL = NodePath("HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer/BoxContainer/TimeValue")
 DEATH_MESSAGE_LABEL = NodePath("GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/DeathMessage")
 TOTAL_DELIVERED_LABEL = NodePath("GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/DeliveredNumber")
+PROGRESS_LABEL = NodePath("MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer/VBoxContainer/ProgressLabel")
 SIGNAL_WARNING = NodePath("HUD/Warnings/MarginContainer/HBoxContainer/WarningSignal")
 BATTERY_WARNING = NodePath("HUD/Warnings/MarginContainer/HBoxContainer/WarningBattery")
 WIND_WARNING = NodePath("HUD/Warnings/MarginContainer/HBoxContainer/WarningWind")
 STATIC_OVERLAY = NodePath("Static")
 YOU_DIED_ANIMATION = NodePath("YouDied/AnimationPlayer")
 CONTROLS_MENU = NodePath("HUD/TutorialControls/Controls")
+CONTROLS_BUTTON = NodePath("HUD/TutorialControls/OpenControls")
+START_BUTTON = NodePath("MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer2/StartButton")
+GENERATING_CONTAINER = NodePath("MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer")
 
-[node name="Static" type="Control" parent="."]
+[node name="Static" type="Control" parent="." unique_id=1550400907]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -2086,7 +2090,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="ColorRect" parent="Static"]
+[node name="TextureRect" type="ColorRect" parent="Static" unique_id=1341261051]
 material = SubResource("ShaderMaterial_d4d1c")
 layout_mode = 1
 anchors_preset = 15
@@ -2095,7 +2099,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="YouDied" type="Control" parent="."]
+[node name="YouDied" type="Control" parent="." unique_id=428595437]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2104,12 +2108,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="YouDied"]
-libraries = {
-&"": SubResource("AnimationLibrary_d64fq")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="YouDied" unique_id=1615698820]
+libraries/ = SubResource("AnimationLibrary_d64fq")
 
-[node name="Control" type="Control" parent="YouDied"]
+[node name="Control" type="Control" parent="YouDied" unique_id=380134596]
 layout_mode = 1
 anchor_top = 0.38734567
 anchor_right = 1.0
@@ -2121,7 +2123,7 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="YouDied/Control"]
+[node name="VBoxContainer" type="VBoxContainer" parent="YouDied/Control" unique_id=758552252]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2131,7 +2133,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="TextureGradient" type="TextureRect" parent="YouDied/Control/VBoxContainer"]
+[node name="TextureGradient" type="TextureRect" parent="YouDied/Control/VBoxContainer" unique_id=1914418251]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -2139,14 +2141,14 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_qgb30")
 flip_v = true
 
-[node name="TextureGradient2" type="TextureRect" parent="YouDied/Control/VBoxContainer"]
+[node name="TextureGradient2" type="TextureRect" parent="YouDied/Control/VBoxContainer" unique_id=1503746316]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_qgb30")
 
-[node name="CenterContainer" type="CenterContainer" parent="YouDied/Control"]
+[node name="CenterContainer" type="CenterContainer" parent="YouDied/Control" unique_id=1053501912]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2155,11 +2157,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Control" type="Control" parent="YouDied/Control/CenterContainer"]
+[node name="Control" type="Control" parent="YouDied/Control/CenterContainer" unique_id=1592030785]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TextureYouDied" type="TextureRect" parent="YouDied/Control/CenterContainer/Control"]
+[node name="TextureYouDied" type="TextureRect" parent="YouDied/Control/CenterContainer/Control" unique_id=1213175644]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = -250.0
@@ -2173,7 +2175,7 @@ expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="HUD" type="Control" parent="."]
+[node name="HUD" type="Control" parent="." unique_id=43031699]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2181,7 +2183,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TopBar" type="TextureRect" parent="HUD"]
+[node name="TopBar" type="TextureRect" parent="HUD" unique_id=1297551423]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -2189,7 +2191,7 @@ offset_bottom = 64.0
 grow_horizontal = 2
 texture = SubResource("GradientTexture2D_ldin5")
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar" unique_id=1478979653]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -2200,137 +2202,137 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopBar/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TopBar/MarginContainer" unique_id=1469571470]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="PanelContainer2" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer"]
+[node name="PanelContainer2" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=288466683]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g22m1")
 
-[node name="MarginContainer2" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/PanelContainer2"]
+[node name="MarginContainer2" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/PanelContainer2" unique_id=913512970]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="GameTitle" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer2"]
+[node name="GameTitle" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/PanelContainer2/MarginContainer2" unique_id=1665740679]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "Dron.co"
 
-[node name="QuitButton" type="Button" parent="HUD/TopBar/MarginContainer/HBoxContainer"]
+[node name="QuitButton" type="Button" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=1071804230]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "Quit"
 
-[node name="QualityButton" type="CheckButton" parent="HUD/TopBar/MarginContainer/HBoxContainer"]
+[node name="QualityButton" type="CheckButton" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=746036746]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "Low Quality"
 
-[node name="Seperator" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer"]
+[node name="Seperator" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=1871401057]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TimeDisplay" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer"]
+[node name="TimeDisplay" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=1469307680]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("4_0x5m7")
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay" unique_id=876802325]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="BoxContainer" type="BoxContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer" unique_id=927179697]
 custom_minimum_size = Vector2(171.685, 0)
 layout_mode = 2
 
-[node name="TimeText" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer/BoxContainer"]
+[node name="TimeText" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer/BoxContainer" unique_id=1123690824]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "Time: "
 
-[node name="Control" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer/BoxContainer"]
+[node name="Control" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer/BoxContainer" unique_id=993207544]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TimeValue" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer/BoxContainer"]
+[node name="TimeValue" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/TimeDisplay/MarginContainer/BoxContainer" unique_id=1092952156]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "00:00"
 horizontal_alignment = 2
 
-[node name="DeliveryDisplay" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer"]
+[node name="DeliveryDisplay" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=580948362]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("4_0x5m7")
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay" unique_id=539344525]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="BoxContainer" type="BoxContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer" unique_id=580757018]
 custom_minimum_size = Vector2(171.685, 0)
 layout_mode = 2
 
-[node name="DeliveryText" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer/BoxContainer"]
+[node name="DeliveryText" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer/BoxContainer" unique_id=717764559]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "Delivered:"
 
-[node name="Control" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer/BoxContainer"]
+[node name="Control" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer/BoxContainer" unique_id=126345457]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DeliveryValue" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer/BoxContainer"]
+[node name="DeliveryValue" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/DeliveryDisplay/MarginContainer/BoxContainer" unique_id=590928012]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "0"
 horizontal_alignment = 2
 
-[node name="ChargeDisplay" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer"]
+[node name="ChargeDisplay" type="PanelContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer" unique_id=1646822962]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("4_0x5m7")
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay" unique_id=158984814]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 4
 
-[node name="BoxContainer" type="BoxContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer" unique_id=695367817]
 custom_minimum_size = Vector2(171.685, 0)
 layout_mode = 2
 
-[node name="ChargeText" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer/BoxContainer"]
+[node name="ChargeText" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer/BoxContainer" unique_id=475306003]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "Charge: "
 
-[node name="Control" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer/BoxContainer"]
+[node name="Control" type="Control" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer/BoxContainer" unique_id=2007480972]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ChargeValue" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer/BoxContainer"]
+[node name="ChargeValue" type="Label" parent="HUD/TopBar/MarginContainer/HBoxContainer/ChargeDisplay/MarginContainer/BoxContainer" unique_id=996865065]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "0"
 horizontal_alignment = 2
 
-[node name="Warnings" type="Control" parent="HUD"]
+[node name="Warnings" type="Control" parent="HUD" unique_id=353295581]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2339,7 +2341,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/Warnings"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Warnings" unique_id=335392867]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -2353,26 +2355,26 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_bottom = 32
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Warnings/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Warnings/MarginContainer" unique_id=979704036]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="WarningBattery" parent="HUD/Warnings/MarginContainer/HBoxContainer" instance=ExtResource("3_ldin5")]
+[node name="WarningBattery" parent="HUD/Warnings/MarginContainer/HBoxContainer" unique_id=1070424644 instance=ExtResource("3_ldin5")]
 visible = false
 layout_mode = 2
 text = "Low battery! Find a charging station!"
 
-[node name="WarningSignal" parent="HUD/Warnings/MarginContainer/HBoxContainer" instance=ExtResource("3_ldin5")]
+[node name="WarningSignal" parent="HUD/Warnings/MarginContainer/HBoxContainer" unique_id=1286122557 instance=ExtResource("3_ldin5")]
 visible = false
 layout_mode = 2
 text = "Low signal! Dont go too far!"
 
-[node name="WarningWind" parent="HUD/Warnings/MarginContainer/HBoxContainer" instance=ExtResource("3_ldin5")]
+[node name="WarningWind" parent="HUD/Warnings/MarginContainer/HBoxContainer" unique_id=821410277 instance=ExtResource("3_ldin5")]
 visible = false
 layout_mode = 2
 text = "High altitude, strong winds!"
 
-[node name="TutorialControls" type="MarginContainer" parent="HUD"]
+[node name="TutorialControls" type="MarginContainer" parent="HUD" unique_id=14696437]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -2385,117 +2387,118 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="OpenControls" type="Button" parent="HUD/TutorialControls"]
+[node name="OpenControls" type="Button" parent="HUD/TutorialControls" unique_id=1810510283]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 theme = ExtResource("4_0x5m7")
 text = "Controls"
 
-[node name="Controls" type="PanelContainer" parent="HUD/TutorialControls"]
+[node name="Controls" type="PanelContainer" parent="HUD/TutorialControls" unique_id=1270562171]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/TutorialControls/Controls"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/TutorialControls/Controls" unique_id=1686910523]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/TutorialControls/Controls/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TutorialControls/Controls/VBoxContainer" unique_id=1177220046]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer" unique_id=935797862]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1851188447]
 layout_mode = 2
 theme = ExtResource("7_31too")
 text = "CONTROLS"
 
-[node name="HorizontalPanel" type="Panel" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer"]
+[node name="HorizontalPanel" type="Panel" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1767936183]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme = ExtResource("7_31too")
 
-[node name="CloseControls" type="Button" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer"]
+[node name="CloseControls" type="Button" parent="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1209910798]
 layout_mode = 2
 theme = ExtResource("4_ns8o4")
 text = "X"
 
-[node name="Panel" type="PanelContainer" parent="HUD/TutorialControls/Controls/VBoxContainer"]
+[node name="Panel" type="PanelContainer" parent="HUD/TutorialControls/Controls/VBoxContainer" unique_id=1230995695]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_d64fq")
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel" unique_id=942326628]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 8
 
-[node name="GridContainer" type="GridContainer" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer"]
+[node name="GridContainer" type="GridContainer" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer" unique_id=1349567097]
 layout_mode = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 0
 columns = 2
 
-[node name="Label" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=1622122816]
 layout_mode = 2
 theme = ExtResource("4_ns8o4")
 text = "W/S"
 
-[node name="Label2" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label2" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=549529528]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "forward/backward"
 
-[node name="Label3" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label3" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=1748735168]
 layout_mode = 2
 theme = ExtResource("4_ns8o4")
 text = "A/D"
 
-[node name="Label4" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label4" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=262347271]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "rotate left/right"
 
-[node name="Label5" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label5" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=1750251420]
 layout_mode = 2
 theme = ExtResource("4_ns8o4")
 text = "Q/E"
 
-[node name="Label6" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label6" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=24581506]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "strafe left/right"
 
-[node name="Label7" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label7" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=327866926]
 layout_mode = 2
 theme = ExtResource("4_ns8o4")
 text = "Space/Ctrl"
 
-[node name="Label8" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label8" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=1758018333]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "up/down"
 
-[node name="Label9" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label9" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=907065544]
 layout_mode = 2
 theme = ExtResource("4_ns8o4")
 theme_override_font_sizes/font_size = 32
 text = "Click"
 
-[node name="Label10" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer"]
+[node name="Label10" type="Label" parent="HUD/TutorialControls/Controls/VBoxContainer/Panel/MarginContainer/GridContainer" unique_id=216722271]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "drop package"
 
-[node name="GameOver" type="Control" parent="."]
+[node name="GameOver" type="Control" parent="." unique_id=763684381]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -2504,7 +2507,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackgroundTexture" type="TextureRect" parent="GameOver"]
+[node name="BackgroundTexture" type="TextureRect" parent="GameOver" unique_id=1849214810]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2513,7 +2516,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_31too")
 
-[node name="PanelContainer" type="PanelContainer" parent="GameOver"]
+[node name="PanelContainer" type="PanelContainer" parent="GameOver" unique_id=903911952]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -2528,52 +2531,52 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("4_0x5m7")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GameOver/PanelContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver/PanelContainer" unique_id=659776819]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="GameOver/PanelContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="GameOver/PanelContainer/VBoxContainer" unique_id=590593333]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer" unique_id=482691736]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=685311121]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=173047702]
 layout_mode = 2
 theme = ExtResource("4_ns8o4")
 theme_override_font_sizes/font_size = 48
 text = "GAME OVER"
 
-[node name="MarginContainer" type="MarginContainer" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=223385659]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 12
 
-[node name="HorizontalPanel" type="Panel" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
+[node name="HorizontalPanel" type="Panel" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1270812844]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme = ExtResource("4_ns8o4")
 
-[node name="DeathMessage" type="Label" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="DeathMessage" type="Label" parent="GameOver/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=565284889]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "[game_over_message]"
 
-[node name="PanelContainer" type="PanelContainer" parent="GameOver/PanelContainer/VBoxContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="GameOver/PanelContainer/VBoxContainer" unique_id=1352520359]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_cel8s")
 
-[node name="MarginContainer" type="MarginContainer" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer" unique_id=235265470]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/margin_left = 16
@@ -2581,46 +2584,46 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1402487099]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=291449106]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "You managed to deliver "
 
-[node name="DeliveredNumber" type="Label" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="DeliveredNumber" type="Label" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1173711608]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "[n]"
 
-[node name="Label3" type="Label" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="Label3" type="Label" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=270453435]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = " packages!"
 
-[node name="Control" type="Control" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="Control" type="Control" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1104706938]
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1754233132]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="RestartButton" type="Button" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer"]
+[node name="RestartButton" type="Button" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1659795374]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("4_0x5m7")
 text = "Restart
 "
 
-[node name="QuitButton" type="Button" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer"]
+[node name="QuitButton" type="Button" parent="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer" unique_id=2106336062]
 layout_mode = 2
 theme = ExtResource("4_0x5m7")
 text = "Quit"
 
-[node name="MainMenu" type="Control" parent="."]
+[node name="MainMenu" type="Control" parent="." unique_id=1778559195]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2628,7 +2631,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackgroundTexture" type="TextureRect" parent="MainMenu"]
+[node name="BackgroundTexture" type="TextureRect" parent="MainMenu" unique_id=1799052904]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2637,7 +2640,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_31too")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainMenu"]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu" unique_id=1701602654]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -2654,14 +2657,14 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="CenterContainer" type="HBoxContainer" parent="MainMenu/MarginContainer"]
+[node name="CenterContainer" type="HBoxContainer" parent="MainMenu/MarginContainer" unique_id=329380989]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HBoxContainer" type="VBoxContainer" parent="MainMenu/MarginContainer/CenterContainer"]
+[node name="HBoxContainer" type="VBoxContainer" parent="MainMenu/MarginContainer/CenterContainer" unique_id=814339351]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer" unique_id=1087085982]
 custom_minimum_size = Vector2(0, 256)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -2669,13 +2672,13 @@ texture = ExtResource("8_ggw1y")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer" unique_id=470956000]
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_0x5m7")
 text = "PICK UP!"
 
-[node name="GIF" type="AnimatedSprite2D" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer"]
+[node name="GIF" type="AnimatedSprite2D" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer" unique_id=965129807]
 position = Vector2(129, 128.50002)
 scale = Vector2(0.2646154, 0.26467562)
 sprite_frames = SubResource("SpriteFrames_wgwcf")
@@ -2684,10 +2687,10 @@ autoplay = "new_animation"
 frame = 32
 frame_progress = 0.21552888
 
-[node name="HBoxContainer2" type="VBoxContainer" parent="MainMenu/MarginContainer/CenterContainer"]
+[node name="HBoxContainer2" type="VBoxContainer" parent="MainMenu/MarginContainer/CenterContainer" unique_id=681195886]
 layout_mode = 2
 
-[node name="TextureRect2" type="TextureRect" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer2"]
+[node name="TextureRect2" type="TextureRect" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer2" unique_id=904164811]
 custom_minimum_size = Vector2(0, 256)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -2695,13 +2698,13 @@ texture = ExtResource("8_ggw1y")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="Label2" type="Label" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer2"]
+[node name="Label2" type="Label" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer2" unique_id=362287654]
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_0x5m7")
 text = "DELIVER!"
 
-[node name="GIF" type="AnimatedSprite2D" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer2"]
+[node name="GIF" type="AnimatedSprite2D" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer2" unique_id=860490875]
 position = Vector2(127.37501, 127.99999)
 scale = Vector2(0.26357582, 0.2578046)
 sprite_frames = SubResource("SpriteFrames_dupur")
@@ -2709,10 +2712,10 @@ animation = &"new_animation"
 autoplay = "new_animation"
 frame_progress = 0.7802627
 
-[node name="HBoxContainer3" type="VBoxContainer" parent="MainMenu/MarginContainer/CenterContainer"]
+[node name="HBoxContainer3" type="VBoxContainer" parent="MainMenu/MarginContainer/CenterContainer" unique_id=910451605]
 layout_mode = 2
 
-[node name="TextureRect3" type="TextureRect" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer3"]
+[node name="TextureRect3" type="TextureRect" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer3" unique_id=453397329]
 custom_minimum_size = Vector2(0, 256)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -2720,19 +2723,19 @@ texture = ExtResource("8_ggw1y")
 expand_mode = 2
 stretch_mode = 4
 
-[node name="Label3" type="Label" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer3"]
+[node name="Label3" type="Label" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer3" unique_id=988641505]
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_0x5m7")
 text = "CHARGE!"
 
-[node name="GIF" type="AnimatedSprite2D" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer3"]
+[node name="GIF" type="AnimatedSprite2D" parent="MainMenu/MarginContainer/CenterContainer/HBoxContainer3" unique_id=1664861251]
 position = Vector2(127.50004, 127.99999)
 scale = Vector2(0.24975707, 0.25523433)
 sprite_frames = SubResource("SpriteFrames_qafwg")
 autoplay = "default"
 
-[node name="MarginContainer2" type="MarginContainer" parent="MainMenu"]
+[node name="MarginContainer2" type="MarginContainer" parent="MainMenu" unique_id=1621953575]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.264
@@ -2749,11 +2752,11 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/MarginContainer2"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/MarginContainer2" unique_id=564159206]
 layout_mode = 2
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="MainMenu/MarginContainer2/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="MainMenu/MarginContainer2/VBoxContainer" unique_id=5250761]
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_0x5m7")
@@ -2765,16 +2768,20 @@ theme_override_constants/outline_size = 0
 theme_override_font_sizes/font_size = 128
 text = "DRON.CO"
 
-[node name="HorizontalPanel" type="Panel" parent="MainMenu/MarginContainer2/VBoxContainer"]
+[node name="HorizontalPanel" type="Panel" parent="MainMenu/MarginContainer2/VBoxContainer" unique_id=155410431]
 custom_minimum_size = Vector2(512, 4)
 layout_mode = 2
 theme = ExtResource("7_31too")
 
-[node name="MarginContainer" type="MarginContainer" parent="MainMenu/MarginContainer2/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu/MarginContainer2/VBoxContainer" unique_id=538887631]
 layout_mode = 2
 theme_override_constants/margin_top = 32
 
-[node name="StartButton" type="Button" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer"]
+[node name="CenterContainer2" type="CenterContainer" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer" unique_id=1158257017]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer2" unique_id=1255486237]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_0x5m7")
@@ -2783,20 +2790,55 @@ theme_override_constants/h_separation = 12
 theme_override_font_sizes/font_size = 48
 text = "START"
 
-[node name="SoundButtonRollover" type="AudioStreamPlayer2D" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer" unique_id=764681086]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer" unique_id=1503345403]
+layout_mode = 2
+alignment = 1
+
+[node name="GeneratingLabel" type="Label" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer/VBoxContainer" unique_id=1853335577]
+layout_mode = 2
+theme = ExtResource("4_0x5m7")
+theme_override_font_sizes/font_size = 48
+text = "GENERATING"
+horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer/VBoxContainer" unique_id=1091658577]
+layout_mode = 2
+theme = ExtResource("4_0x5m7")
+theme_override_font_sizes/font_size = 48
+text = "0%"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer/VBoxContainer" unique_id=2035921939]
+layout_mode = 2
+
+[node name="SkipButton" type="Button" parent="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer/VBoxContainer/CenterContainer" unique_id=1350448810]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("4_0x5m7")
+theme_override_constants/outline_size = 8
+theme_override_constants/h_separation = 12
+theme_override_font_sizes/font_size = 48
+text = "[DEV] SKIP"
+
+[node name="SoundButtonRollover" type="AudioStreamPlayer2D" parent="." unique_id=916365481]
 stream = ExtResource("9_d0h4n")
 
-[node name="SoundButtonClickRelease" type="AudioStreamPlayer2D" parent="."]
+[node name="SoundButtonClickRelease" type="AudioStreamPlayer2D" parent="." unique_id=2017448950]
 stream = ExtResource("10_jnk8c")
 
-[node name="SoundButtonClick" type="AudioStreamPlayer2D" parent="."]
+[node name="SoundButtonClick" type="AudioStreamPlayer2D" parent="." unique_id=1627989503]
 stream = ExtResource("9_qgb30")
 
 [connection signal="animation_finished" from="YouDied/AnimationPlayer" to="." method="death_animation_finish" unbinds=1]
 [connection signal="pressed" from="HUD/TopBar/MarginContainer/HBoxContainer/QuitButton" to="." method="quit"]
 [connection signal="toggled" from="HUD/TopBar/MarginContainer/HBoxContainer/QualityButton" to="." method="set_graphics"]
-[connection signal="pressed" from="HUD/TutorialControls/OpenControls" to="." method="set_controls" binds= [true]]
-[connection signal="pressed" from="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer/CloseControls" to="." method="set_controls" binds= [false]]
+[connection signal="pressed" from="HUD/TutorialControls/OpenControls" to="." method="set_controls_menu" binds= [true]]
+[connection signal="pressed" from="HUD/TutorialControls/Controls/VBoxContainer/MarginContainer/HBoxContainer/CloseControls" to="." method="set_controls_menu" binds= [false]]
 [connection signal="pressed" from="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer/RestartButton" to="." method="reset"]
 [connection signal="pressed" from="GameOver/PanelContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer/HBoxContainer/QuitButton" to="." method="quit"]
-[connection signal="pressed" from="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer2/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer/VBoxContainer/CenterContainer/SkipButton" to="." method="skip_loading"]
+[connection signal="pressed" from="MainMenu/MarginContainer2/VBoxContainer/MarginContainer/CenterContainer/VBoxContainer/CenterContainer/SkipButton" to="." method="set_generating_visibility" binds= [false]]

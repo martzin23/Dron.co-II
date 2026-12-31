@@ -27,7 +27,7 @@ static func socket_prototypes(prototypes: Dictionary) -> Dictionary:
 			if (any_match(prototypes[this].sockets.x_neg, prototypes[other].sockets.x_pos)):
 				neighbours.x_neg.append(other)
 		result.set(this, {})
-		result[this].set("name", prototypes[this].name)
+		result[this].set("module", prototypes[this].module)
 		result[this].set("rotation", prototypes[this].rotation)
 		result[this].set("neighbours", neighbours)
 	return result
@@ -47,7 +47,7 @@ static func rotate_prototypes(prototypes: Dictionary) -> Dictionary:
 
 		for shift in shifts:
 			var obj = prototypes[p].duplicate()
-			obj.set("name", p)
+			obj.set("module", p)
 			obj.set("rotation", shift)
 			obj.set("sockets", rotate_values(obj.sockets, shift))
 			result.set(p + "_" + str(shift), obj)

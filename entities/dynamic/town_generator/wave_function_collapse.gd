@@ -1,7 +1,6 @@
 extends Node
 const Ruleset = preload("res://entities/dynamic/town_generator/ruleset_loader.gd")
 static var random
-@warning_ignore_start("shadowed_variable_base_class")
 @warning_ignore_start("shadowed_global_identifier")
 
 static func initialize(filename: String, size: Vector2i, seed = 0):
@@ -78,9 +77,9 @@ static func get_min_entropy_coords(grid: Array) -> Vector2i:
 	var index = random.randi() % len(ties)
 	return ties[index]
 
-static func collapse(grid: Array, position: Vector2i, name = null):
-	# collapse a cell into one state, if given module name collapse it into that module
-	if name == null:
+static func collapse(grid: Array, position: Vector2i, module = null):
+	# collapse a cell into one state, if given module module collapse it into that module
+	if module == null:
 		var cell = grid[position.y][position.x]
 		var keys = cell.keys()
 		var index = random.randi() % len(keys)
@@ -89,11 +88,11 @@ static func collapse(grid: Array, position: Vector2i, name = null):
 	else:
 		var cell = grid[position.y][position.x]
 		for key in cell.keys():
-			if (cell[key].name == name):
+			if (cell[key].module == module):
 				grid[position.y][position.x] = {key: cell[key]}
 				return position
 		print(cell.keys())	
-		assert(false, "ERROR: Collapse prototype name not found")
+		assert(false, "ERROR: Collapse prototype module not found")
 
 static func propagate(grid: Array, position: Vector2i):
 	# update the grid prototypes according to their neighbour constraints
@@ -154,7 +153,7 @@ static func get_possible_neighbours(grid: Array, current: Vector2i, offset: Vect
 	return neighbours
 
 static func constrain(grid: Array, position: Vector2i, key: String):
-	# remove prototype from cell by name
+	# remove prototype from cell by module
 	if (len(grid[position.y][position.x].keys()) == 1):
 		return
 	grid[position.y][position.x].erase(key)

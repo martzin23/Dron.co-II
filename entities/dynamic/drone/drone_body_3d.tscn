@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://c8518p5fip7jw"]
+[gd_scene format=3 uid="uid://c8518p5fip7jw"]
 
 [ext_resource type="Script" uid="uid://dxh6075hoaryl" path="res://entities/dynamic/drone/drone_body_3d.gd" id="1_3aqr0"]
 [ext_resource type="Script" uid="uid://cks2ue7muwtvh" path="res://entities/dynamic/drone/components/hook_component.gd" id="4_mny65"]
@@ -80,7 +80,7 @@ emission_energy_multiplier = 3.0
 material = SubResource("StandardMaterial3D_mc8fn")
 size = Vector3(0.3, 1, 0.1)
 
-[node name="DroneBody3D" type="CharacterBody3D" node_paths=PackedStringArray("MOVEMENT_COMPONENT", "BATTERY_COMPONENT", "DEATH_COMPONENT", "HOOK_COMPONENT", "SOUND_COMPONENT")]
+[node name="DroneBody3D" type="CharacterBody3D" unique_id=435269034 node_paths=PackedStringArray("MOVEMENT_COMPONENT", "BATTERY_COMPONENT", "DEATH_COMPONENT", "HOOK_COMPONENT", "SOUND_COMPONENT", "CAMERA")]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_3aqr0")
@@ -89,89 +89,91 @@ BATTERY_COMPONENT = NodePath("BatteryComponent")
 DEATH_COMPONENT = NodePath("DeathComponent")
 HOOK_COMPONENT = NodePath("HookComponent")
 SOUND_COMPONENT = NodePath("SoundComponent")
+CAMERA = NodePath("CameraAnchor/SpringArm3D/Camera3D")
 
-[node name="MovementComponent" type="Node" parent="." node_paths=PackedStringArray("DRONE")]
+[node name="MovementComponent" type="Node" parent="." unique_id=2099652200 node_paths=PackedStringArray("DRONE")]
 script = ExtResource("5_aw4du")
 DRONE = NodePath("..")
 can_move = false
-SPEED = 20.0
+SPEED = 100.0
 ROTATE_SENSITIVITY = 1.5
 FRICTION = 0.98
 WIND_STRENGTH = 0.2
 WIND_SPEED = 3.0
 
-[node name="HookComponent" type="Node" parent="." node_paths=PackedStringArray("MARKER", "JOINT")]
+[node name="HookComponent" type="Node" parent="." unique_id=576298797 node_paths=PackedStringArray("MARKER", "JOINT")]
 script = ExtResource("4_mny65")
 MARKER = NodePath("../Hook/Marker")
 JOINT = NodePath("../Hook/Generic6DOFJoint3D")
 
-[node name="BatteryComponent" type="Node" parent="."]
+[node name="BatteryComponent" type="Node" parent="." unique_id=634061252]
 script = ExtResource("6_lakys")
+MAX_CHARGE = 1000.0
 
-[node name="DepletionTimer" type="Timer" parent="BatteryComponent"]
+[node name="DepletionTimer" type="Timer" parent="BatteryComponent" unique_id=102959181]
 wait_time = 0.1
 autostart = true
 
-[node name="DeathComponent" type="Node" parent="." node_paths=PackedStringArray("MOVEMENT_COMPONENT")]
+[node name="DeathComponent" type="Node" parent="." unique_id=204546859 node_paths=PackedStringArray("MOVEMENT_COMPONENT")]
 script = ExtResource("5_i2hpc")
 MOVEMENT_COMPONENT = NodePath("../MovementComponent")
 
-[node name="SmoothCameraComponent" type="Node" parent="." node_paths=PackedStringArray("CAMERA_ANCHOR", "MOVEMENT_COMPONENT")]
+[node name="SmoothCameraComponent" type="Node" parent="." unique_id=589786527 node_paths=PackedStringArray("CAMERA_ANCHOR", "MOVEMENT_COMPONENT")]
 script = ExtResource("6_m1reu")
 CAMERA_ANCHOR = NodePath("../CameraAnchor")
 MOVEMENT_COMPONENT = NodePath("../MovementComponent")
 
-[node name="SoundComponent" type="Node3D" parent="." node_paths=PackedStringArray("DRONE")]
+[node name="SoundComponent" type="Node3D" parent="." unique_id=1915789876 node_paths=PackedStringArray("DRONE")]
 script = ExtResource("9_72xr7")
 DRONE = NodePath("..")
 
-[node name="SoundWindy" type="AudioStreamPlayer2D" parent="SoundComponent"]
+[node name="SoundWindy" type="AudioStreamPlayer2D" parent="SoundComponent" unique_id=74017072]
 stream = ExtResource("8_72xr7")
 volume_db = -50.0
 autoplay = true
 
-[node name="SoundCharge" type="AudioStreamPlayer3D" parent="SoundComponent"]
+[node name="SoundCharge" type="AudioStreamPlayer3D" parent="SoundComponent" unique_id=1085267789]
 stream = ExtResource("9_6txih")
 volume_db = -10.0
 
-[node name="SoundAttach" type="AudioStreamPlayer3D" parent="SoundComponent"]
+[node name="SoundAttach" type="AudioStreamPlayer3D" parent="SoundComponent" unique_id=2031539635]
 stream = ExtResource("10_tjftv")
 
-[node name="SoundDetach" type="AudioStreamPlayer3D" parent="SoundComponent"]
+[node name="SoundDetach" type="AudioStreamPlayer3D" parent="SoundComponent" unique_id=2060614201]
 stream = ExtResource("11_0dv3n")
 
-[node name="SoundDeliver" type="AudioStreamPlayer3D" parent="SoundComponent"]
+[node name="SoundDeliver" type="AudioStreamPlayer3D" parent="SoundComponent" unique_id=1291168322]
 stream = ExtResource("12_0dv3n")
 volume_db = 20.0
 
-[node name="SoundPropeller" type="AudioStreamPlayer3D" parent="SoundComponent"]
+[node name="SoundPropeller" type="AudioStreamPlayer3D" parent="SoundComponent" unique_id=972280937]
 stream = ExtResource("13_f1h7c")
 volume_db = 10.0
 autoplay = true
 
-[node name="Model" parent="." instance=ExtResource("8_m1reu")]
+[node name="Model" parent="." unique_id=1537029858 instance=ExtResource("8_m1reu")]
 transform = Transform3D(1.44, 0, 0, 0, 1.44, 0, 0, 0, 1.44, 0, -0.16902266, 0)
 
 [node name="AnimationPlayer" parent="Model" index="1"]
-autoplay = "Rotate"
+autoplay = &"Rotate"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=289599727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.048508286, -0.000579834)
 shape = SubResource("BoxShape3D_mny65")
 
-[node name="CameraAnchor" type="Node3D" parent="."]
+[node name="CameraAnchor" type="Node3D" parent="." unique_id=1037331523]
 
-[node name="SpringArm3D" type="SpringArm3D" parent="CameraAnchor"]
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraAnchor" unique_id=1631515826]
 transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0.0052723885, 0.76182854, 0.010622501)
 shape = SubResource("SeparationRayShape3D_7ixqd")
 spring_length = 5.0
 
-[node name="Camera3D" type="Camera3D" parent="CameraAnchor/SpringArm3D"]
+[node name="Camera3D" type="Camera3D" parent="CameraAnchor/SpringArm3D" unique_id=1271764966]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 9.999998)
 
-[node name="Hook" type="Node3D" parent="."]
+[node name="Hook" type="Node3D" parent="." unique_id=1396377139]
 
-[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Hook"]
+[node name="Generic6DOFJoint3D" type="Generic6DOFJoint3D" parent="Hook" unique_id=372481841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21569562, 0)
 node_a = NodePath("../..")
 exclude_nodes_from_collision = false
@@ -200,18 +202,18 @@ angular_spring_z/enabled = true
 angular_spring_z/stiffness = 50.0
 angular_spring_z/damping = 10.0
 
-[node name="Marker" type="Marker3D" parent="Hook"]
+[node name="Marker" type="Marker3D" parent="Hook" unique_id=968764209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0889881, 0)
 
-[node name="Hook area" type="Area3D" parent="Hook"]
+[node name="Hook area" type="Area3D" parent="Hook" unique_id=1652071835]
 collision_layer = 4
 collision_mask = 12
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Hook/Hook area"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hook/Hook area" unique_id=1910429837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0290527, 0)
 shape = SubResource("CapsuleShape3D_mny65")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Hook"]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Hook" unique_id=909588773]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.62398624, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_i2hpc")
@@ -222,11 +224,11 @@ trail_lifetime = 0.1
 process_material = SubResource("ParticleProcessMaterial_i2hpc")
 draw_pass_1 = SubResource("RibbonTrailMesh_i2hpc")
 
-[node name="Arrow" type="Node3D" parent="."]
+[node name="Arrow" type="Node3D" parent="." unique_id=571706390]
 visible = false
 script = ExtResource("15_mc8fn")
 
-[node name="Arrow mesh" type="MeshInstance3D" parent="Arrow"]
+[node name="Arrow mesh" type="MeshInstance3D" parent="Arrow" unique_id=1214518048]
 transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0.63747585, 0)
 mesh = SubResource("PrismMesh_mc8fn")
 
