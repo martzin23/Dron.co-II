@@ -1,17 +1,11 @@
 extends Node
+const JSONLoader = preload("res://entities/dynamic/town_generator/json_loader.gd")
 
 static func load_ruleset(filename: String) -> Dictionary:
-	var json = load_json(filename)
+	var json = JSONLoader.load(filename)
 	var rotated = rotate_prototypes(json)
 	var socketed = socket_prototypes(rotated)
 	return socketed
-
-static func load_json(filename: String) -> Dictionary:
-	var file = FileAccess.open(filename, FileAccess.READ)
-	var text = file.get_as_text()
-	file.close()
-	var result = JSON.parse_string(text)
-	return result
 
 static func socket_prototypes(prototypes: Dictionary) -> Dictionary:
 	var result = {}

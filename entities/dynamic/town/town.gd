@@ -16,20 +16,11 @@ const HEADQUARTERS_SCENE := preload("res://entities/dynamic/headquarters/headqua
 const CHARGER_SCENE := preload("res://entities/dynamic/charger/charger.tscn")
 
 func finished_generating(grid: Array) -> void:
-	var size := Vector2i(len(grid[0]), len(grid))
-	var named_grid := []
-	for y in range(size.y):
-		var temp := []
-		for x in range(size.x):
-			var cell = grid[y][x][grid[y][x].keys()[0]]
-			temp.append({"module": cell.module, "rotation": cell.rotation})
-		named_grid.append(temp)
-		
 	USER_INTERFACE.set_generating_visibility(false)
 	DRONE.focus_camera()
-	generate_points_of_intrest(named_grid)
-	generate_delivery_markers(named_grid)
-	setup_collision_shapes(named_grid)
+	generate_points_of_intrest(grid)
+	generate_delivery_markers(grid)
+	setup_collision_shapes(grid)
 	WIND_ANCHOR.visible = true
 	
 func generating_progress(value: float) -> void:
