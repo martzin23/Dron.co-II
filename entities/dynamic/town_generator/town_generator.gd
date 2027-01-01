@@ -25,17 +25,19 @@ class_name TownGenerator
 const WFC = preload("res://entities/dynamic/town_generator/wave_function_collapse.gd")
 const JSONLoader = preload("res://entities/dynamic/town_generator/json_loader.gd")
 const PropPlacer = preload("res://entities/dynamic/town_generator/prop_placer.gd")
+
 signal finished(grid: Array)
 signal progress(progress: float)
+
 var thread: Thread
 var prop_rules: Dictionary
-var random: RandomNumberGenerator
+var rng: RandomNumberGenerator
 
 func _ready() -> void:
 	if not ENABLED: return
 	prop_rules = JSONLoader.load("res://entities/dynamic/town_generator/prop_rules.json")
-	random = RandomNumberGenerator.new()
-	if (SEED_ENABLED): random.seed = hash(seed) 
+	rng = RandomNumberGenerator.new()
+	if (SEED_ENABLED): rng.seed = hash(seed) 
 
 	BUILDING_GRID_MAP.clear()
 	FLOOR_GRID_MAP.clear()
@@ -50,20 +52,18 @@ func _exit_tree():
 
 func generate(size: Vector2i):
 	# solve the grid and 
-	var grid = WFC.initialize("res://entities/dynamic/town_generator/ruleset.json", size, SEED if SEED_ENABLED else -1)
-	whitelist_edge(grid)
-	WFC.collapse(grid, size/2., "14_concrete")
-	WFC.propagate(grid, size/2.)
+	var wfc = WFC.new("res://entities/dynamic/town_generator/ruleset.json", size, rng)
+	whitelist_edge(wfc._grid)
+	wfc.collapse(size/2., "14_concrete")
 	var counter := 0
 	
-	while not WFC.is_collapsed(grid):
-		var collapsed = WFC.step(grid)
-		set_cells.call_deferred(grid_to_named_grid(grid), collapsed)
+	while not wfc.is_collapsed():
+		var collapsed = wfc.step()
+		set_cells.call_deferred(grid_to_named_grid(wfc._grid), collapsed)
 		counter += collapsed.size()
 		progress.emit.call_deferred(float(counter) / (size.x * size.y))
 
-	var named_grid = grid_to_named_grid(grid)
-	print(named_grid)
+	var named_grid = grid_to_named_grid(wfc._grid)
 	remove_islands(named_grid)
 	finish.call_deferred(named_grid)
 
@@ -131,7 +131,12 @@ func grid_to_named_grid(grid: Array) -> Array:
 	for y in range(size.y):
 		var temp := []
 		for x in range(size.x):
-			temp.append({"module": grid[y][x][grid[y][x].keys()[0]].module, "rotation": grid[y][x][grid[y][x].keys()[0]].rotation})
+			if (len(grid[y][x].keys()) > 0):
+				temp.append({"module": grid[y][x][grid[y][x].keys()[0]].module, "rotation": grid[y][x][grid[y][x].keys()[0]].rotation})
+			else:
+				temp.append({"module": "sea", "rotation": 0})
+				print("No prototype:", Vector2i(x,y))
+			#assert(len(grid[y][x].keys()) > 0, "ERROR: Cell has no prototypes")
 		named_grid.append(temp)
 	return named_grid
 
@@ -161,7 +166,7 @@ func set_cell(named_grid: Array, position: Vector2i):
 
 	var props = prop_rules.get(module, null)
 	if (props != null):
-		var index := random.randi() % len(props)
+		var index := rng.randi() % len(props)
 		var template_position = Vector2i(props[index][0], props[index][1])
 		var template := PropPlacer.load_prop_template(PROP_TEMPLATES_GRID_MAP, template_position)
 		PropPlacer.place_prop_template(PROP_GRID_MAP, template, position, rotation)
