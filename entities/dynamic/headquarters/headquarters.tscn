@@ -6,9 +6,8 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8bg3"]
 size = Vector3(4, 4, 4)
 
-[node name="Headquarters" type="Node3D" unique_id=1069434326 node_paths=PackedStringArray("DRONE_SPAWN_POINT")]
+[node name="Headquarters" type="Node3D" unique_id=1069434326]
 script = ExtResource("1_h8bg3")
-DRONE_SPAWN_POINT = NodePath("DroneSpawnPoint")
 
 [node name="Model" parent="." unique_id=1169155836 instance=ExtResource("1_hj40l")]
 
@@ -26,9 +25,6 @@ shape = SubResource("BoxShape3D_h8bg3")
 
 [node name="PackageSpawnPoint" type="Marker3D" parent="." unique_id=59899584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5121052, 9.396713, 2.501549)
-
-[node name="DroneSpawnPoint" type="Marker3D" parent="." unique_id=19973835]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5121052, 5.3967133, -2.4984512)
 
 [node name="Timer" type="Timer" parent="." unique_id=1821809693]
 wait_time = 0.00999999999999999

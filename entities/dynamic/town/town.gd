@@ -30,10 +30,6 @@ func generate_points_of_intrest(grid: Array) -> void:
 	const module_size := Vector3(10,0,10)
 	var size := Vector2i(len(grid[0]), len(grid))
 	const whitelist := ["14_concrete"]
-	
-	for child in POINTS_OF_INTREST_PARENT.get_children():
-		POINTS_OF_INTREST_PARENT.remove_child(child)
-		child.queue_free()
 		
 	for x in range(size.x):
 		for y in range(size.y):
@@ -42,29 +38,30 @@ func generate_points_of_intrest(grid: Array) -> void:
 				var offset = Vector2i(x,y) - size/2
 				var position := Vector3(offset.x * module_size.x + module_size.x / 2., 0, offset.y * module_size.z + module_size.z / 2.)
 				var rotation = deg_to_rad([0, 90, 180, 270][cell.rotation])
-				var new_node
+				
 				if (offset.x == 0 and offset.y == 0):
-					new_node = HEADQUARTERS_SCENE.instantiate()
-					POINTS_OF_INTREST_PARENT.add_child(new_node)
-					DELIVERY_POINT_SPAWNER.connect("on_delivery", Callable(new_node, "delivery_state_toggle"))
-					new_node.connect("spawned_package", Callable(DELIVERY_POINT_SPAWNER, "spawn_delivery_point"))
-					var marker = new_node.get_drone_spawn_marker()
-					DRONE.position = marker.position
-					#DRONE.rotation = marker.rotation
+					# spawn headquarters
+					var headquarters: Headquarters = HEADQUARTERS_SCENE.instantiate()
+					POINTS_OF_INTREST_PARENT.add_child(headquarters)
+					DELIVERY_POINT_SPAWNER.connect("on_delivery", Callable(headquarters, "delivery_state_toggle"))
+					headquarters.connect("spawned_package", Callable(DELIVERY_POINT_SPAWNER, "spawn_delivery_point"))
+					headquarters.position = position
+					headquarters.rotation.y = rotation
+					
+					# reposition drone
+					var drone_offset = [Vector3(10, 10, 0), Vector3(0, 10, 10), Vector3(-10, 10, 0), Vector3(0, 10, -10)][cell.rotation]
+					DRONE.global_position = position + drone_offset
 				else:
-					new_node = CHARGER_SCENE.instantiate()
-					POINTS_OF_INTREST_PARENT.add_child(new_node)
-				new_node.position = position
-				new_node.rotation.y = rotation
+					# spawn charger
+					var charger: Charger = CHARGER_SCENE.instantiate()
+					POINTS_OF_INTREST_PARENT.add_child(charger)
+					charger.position = position
+					charger.rotation.y = rotation
 		
 func generate_delivery_markers(grid: Array) -> void:
 	const module_size := Vector3(10,0,10)
 	var size := Vector2i(len(grid[0]), len(grid))
 	const whitelist := ["15_concrete", "16_concrete", "18_parking", "19_parking", "20_parking", "21_parking"]
-	
-	for child in DELIVERY_POINT_SPAWNER.get_children():
-		DELIVERY_POINT_SPAWNER.remove_child(child)
-		child.queue_free()
 	
 	for x in range(size.x):
 		for y in range(size.y):
@@ -73,7 +70,6 @@ func generate_delivery_markers(grid: Array) -> void:
 				var offset = Vector2i(x,y) - size/2
 				var position := Vector3(offset.x * module_size.x + module_size.x / 2., 0.1, offset.y * module_size.z + module_size.z / 2.)
 				var delivery_marker = Marker3D.new()
-				#var delivery_marker = DELIVERY_POINT_SCENE.instantiate()
 				DELIVERY_POINT_SPAWNER.add_child(delivery_marker)
 				delivery_marker.position = position
 

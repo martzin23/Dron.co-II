@@ -60,7 +60,7 @@ one_shot = true
 [node name="Environment" parent="." unique_id=1160755226 instance=ExtResource("2_jyhfs")]
 
 [node name="DroneBody3D" parent="." unique_id=1552324710 instance=ExtResource("1_jjgbg")]
-transform = Transform3D(0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071068, -57.576336, 5.7281, -1.9720469)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 15, 5)
 
 [node name="Town" parent="." unique_id=1848798687 node_paths=PackedStringArray("USER_INTERFACE", "POINTS_OF_INTREST_PARENT", "DELIVERY_POINT_SPAWNER", "DRONE", "GAME_AREA_COLLISION_SHAPE", "WIND_AREA_COLLISION_SHAPE", "SIGNAL_AREA_COLLISION_SHAPE", "WIND_ANCHOR") instance=ExtResource("2_0wfyh")]
 USER_INTERFACE = NodePath("../UserInterface")
