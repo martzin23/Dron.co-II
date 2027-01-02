@@ -51,19 +51,16 @@ func _exit_tree():
 		thread.wait_to_finish()
 
 func generate(size: Vector2i):
-	# solve the grid and 
 	var wfc = WFC.new("res://entities/dynamic/town_generator/ruleset.json", size, rng)
-	whitelist_edge(wfc._grid)
-	wfc.collapse(size/2., "14_concrete")
-	var counter := 0
+	whitelist_edge(wfc)
+	set_cells.call_deferred(wfc.get_grid(), wfc.collapse(size/2., "14_concrete"))
 	
-	while not wfc.is_collapsed():
+	while wfc.remaining > 0:
 		var collapsed = wfc.step()
-		set_cells.call_deferred(grid_to_named_grid(wfc._grid), collapsed)
-		counter += collapsed.size()
-		progress.emit.call_deferred(float(counter) / (size.x * size.y))
-
-	var named_grid = grid_to_named_grid(wfc._grid)
+		set_cells.call_deferred(wfc.get_grid(), collapsed)
+		progress.emit.call_deferred(1 - float(wfc.remaining) / (size.x * size.y))
+	
+	var named_grid = wfc.get_grid()
 	remove_islands(named_grid)
 	finish.call_deferred(named_grid)
 
@@ -82,6 +79,7 @@ func remove_islands(named_grid: Array):
 		row.fill(false)
 		mask.append(row)
 
+	@warning_ignore("integer_division")
 	var start := size / 2
 	var stack: Array[Vector2i] = [start]
 	mask[start.y][start.x] = true
@@ -103,43 +101,21 @@ func remove_islands(named_grid: Array):
 
 	return named_grid
 
-func whitelist_edge(grid: Array):
-	var whitelist_cell = func(position, whitelist):
-		var cell = grid[position.y][position.x]
-		for key in cell.keys():
-			if (key not in whitelist):
-				cell.erase(key)
+func whitelist_edge(wfc: WaveFunctionCollapse):
+	var size = wfc.size
 
-	var size = Vector2i(len(grid[0]), len(grid))
-
-	whitelist_cell.call(Vector2i(0,0), ["sea_0", "35_border_2"])
-	whitelist_cell.call(Vector2i(size.x-1,0), ["sea_0", "35_border_1"])
-	whitelist_cell.call(Vector2i(size.x-1,size.y-1), ["sea_0", "35_border_0"])
-	whitelist_cell.call(Vector2i(0,size.y-1), ["sea_0", "35_border_3"])
+	wfc.whitelist_cell(Vector2i(0,0), ["sea_0", "35_border_2"])
+	wfc.whitelist_cell(Vector2i(size.x-1,0), ["sea_0", "35_border_1"])
+	wfc.whitelist_cell(Vector2i(size.x-1,size.y-1), ["sea_0", "35_border_0"])
+	wfc.whitelist_cell(Vector2i(0,size.y-1), ["sea_0", "35_border_3"])
 	
 	for x in range(1, size.x-2):
-		whitelist_cell.call(Vector2i(x,0), ["sea_0","33_border_1"])
-		whitelist_cell.call(Vector2i(x,size.y-1), ["sea_0","33_border_3"])
+		wfc.whitelist_cell(Vector2i(x,0), ["sea_0","33_border_1"])
+		wfc.whitelist_cell(Vector2i(x,size.y-1), ["sea_0","33_border_3"])
 	for y in range(1, size.y-2):
-		whitelist_cell.call(Vector2i(0,y), ["sea_0","33_border_2"])
-		whitelist_cell.call(Vector2i(size.x-1,y), ["sea_0","33_border_0"])
-	return grid
+		wfc.whitelist_cell(Vector2i(0,y), ["sea_0","33_border_2"])
+		wfc.whitelist_cell(Vector2i(size.x-1,y), ["sea_0","33_border_0"])
 	
-func grid_to_named_grid(grid: Array) -> Array:
-	var size := Vector2i(len(grid[0]), len(grid))
-	var named_grid := []
-	for y in range(size.y):
-		var temp := []
-		for x in range(size.x):
-			if (len(grid[y][x].keys()) > 0):
-				temp.append({"module": grid[y][x][grid[y][x].keys()[0]].module, "rotation": grid[y][x][grid[y][x].keys()[0]].rotation})
-			else:
-				temp.append({"module": "sea", "rotation": 0})
-				print("No prototype:", Vector2i(x,y))
-			#assert(len(grid[y][x].keys()) > 0, "ERROR: Cell has no prototypes")
-		named_grid.append(temp)
-	return named_grid
-
 func set_grid(named_grid):
 	BUILDING_GRID_MAP.clear()
 	FLOOR_GRID_MAP.clear()
